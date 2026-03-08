@@ -4,8 +4,10 @@ const corsHeaders = {
 };
 
 const ALLOWED_IDS = new Set([
-  'ethereum', 'usd-coin', 'tether', 'dai', 'matic-network',
-  'binancecoin', 'solana', 'bitcoin', 'chainlink', 'uniswap',
+  'bitcoin', 'ethereum', 'solana', 'binancecoin', 'ripple', 'cardano',
+  'dogecoin', 'avalanche-2', 'polkadot', 'matic-network', 'chainlink',
+  'uniswap', 'litecoin', 'cosmos', 'stellar', 'tron', 'near', 'aptos',
+  'arbitrum', 'optimism', 'usd-coin', 'tether', 'dai',
 ]);
 
 

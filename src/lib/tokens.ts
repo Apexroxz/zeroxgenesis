@@ -45,16 +45,29 @@ export interface PriceInfo {
 }
 
 export const FALLBACK_PRICES: Record<string, PriceInfo> = {
+  BTC: { usd: 68200, chg: 0.9 },
   ETH: { usd: 3420, chg: 2.1 },
+  SOL: { usd: 182, chg: 3.4 },
+  BNB: { usd: 562, chg: 1.8 },
+  XRP: { usd: 0.62, chg: 1.5 },
+  ADA: { usd: 0.45, chg: -0.8 },
+  DOGE: { usd: 0.16, chg: 4.2 },
+  AVAX: { usd: 36, chg: 2.7 },
+  DOT: { usd: 7.2, chg: -1.1 },
+  MATIC: { usd: 0.82, chg: -1.3 },
+  LINK: { usd: 14.2, chg: -0.7 },
+  UNI: { usd: 7.8, chg: 1.1 },
+  LTC: { usd: 72, chg: 0.5 },
+  ATOM: { usd: 9.1, chg: 1.9 },
+  XLM: { usd: 0.12, chg: 0.3 },
+  TRX: { usd: 0.11, chg: 0.6 },
+  NEAR: { usd: 5.4, chg: 3.1 },
+  APT: { usd: 8.9, chg: -2.0 },
+  ARB: { usd: 1.1, chg: 1.4 },
+  OP: { usd: 2.3, chg: 2.8 },
   USDC: { usd: 1, chg: 0.01 },
   USDT: { usd: 1, chg: 0 },
   DAI: { usd: 1, chg: 0 },
-  MATIC: { usd: 0.82, chg: -1.3 },
-  BNB: { usd: 562, chg: 1.8 },
-  SOL: { usd: 182, chg: 3.4 },
-  BTC: { usd: 68200, chg: 0.9 },
-  LINK: { usd: 14.2, chg: -0.7 },
-  UNI: { usd: 7.8, chg: 1.1 },
 };
 
 export function fmtPrice(n?: number): string {
