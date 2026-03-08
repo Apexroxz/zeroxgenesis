@@ -216,23 +216,33 @@ export default function Dashboard() {
             <span className="text-xs text-primary font-medium">View All</span>
           </div>
           <div className="divide-y divide-border">
-            {txHistory.slice(0, 3).map((tx, i) => (
-              <div key={i} className="flex items-center gap-3 px-5 py-3.5">
-                <div className={`w-9 h-9 rounded-full flex items-center justify-center text-sm ${
-                  tx.dir === 'out' ? 'bg-destructive/10 text-destructive' : 'bg-success/10 text-success'
-                }`}>
-                  {tx.dir === 'out' ? <ArrowUpRight size={16} /> : <ArrowDownLeft size={16} />}
+            {txHistory.length === 0 ? (
+              <div className="flex flex-col items-center justify-center py-10 px-5 text-center">
+                <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center mb-3">
+                  <Clock size={20} className="text-muted-foreground" />
                 </div>
-                <div className="flex-1 min-w-0">
-                  <div className="font-medium text-sm">{tx.dir === 'out' ? 'Sent' : 'Received'}</div>
-                  <div className="text-xs text-muted-foreground">{tx.time}</div>
-                </div>
-                <div className="text-right">
-                  <div className={`font-medium text-sm ${tx.dir === 'out' ? 'text-destructive' : 'text-success'}`}>{tx.amt}</div>
-                  <div className="text-[10px] text-muted-foreground">{tx.addr}</div>
-                </div>
+                <p className="text-sm font-medium text-muted-foreground mb-1">No activity yet</p>
+                <p className="text-xs text-muted-foreground/70">Your transactions will appear here</p>
               </div>
-            ))}
+            ) : (
+              txHistory.slice(0, 3).map((tx, i) => (
+                <div key={i} className="flex items-center gap-3 px-5 py-3.5">
+                  <div className={`w-9 h-9 rounded-full flex items-center justify-center text-sm ${
+                    tx.dir === 'out' ? 'bg-destructive/10 text-destructive' : 'bg-success/10 text-success'
+                  }`}>
+                    {tx.dir === 'out' ? <ArrowUpRight size={16} /> : <ArrowDownLeft size={16} />}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="font-medium text-sm">{tx.dir === 'out' ? 'Sent' : 'Received'}</div>
+                    <div className="text-xs text-muted-foreground">{tx.time}</div>
+                  </div>
+                  <div className="text-right">
+                    <div className={`font-medium text-sm ${tx.dir === 'out' ? 'text-destructive' : 'text-success'}`}>{tx.amt}</div>
+                    <div className="text-[10px] text-muted-foreground">{tx.addr}</div>
+                  </div>
+                </div>
+              ))
+            )}
           </div>
         </div>
       </div>
