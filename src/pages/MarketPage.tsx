@@ -1,8 +1,17 @@
 import { useState, useMemo, memo, useCallback } from 'react';
-import { Search, Star } from 'lucide-react';
+import { Search, Star, ArrowUpDown } from 'lucide-react';
 import { useWallet } from '@/lib/wallet-context';
 import { TOKENS, fmtPrice, fmtChg } from '@/lib/tokens';
 import { useWatchlist } from '@/hooks/use-watchlist';
+
+type SortKey = 'name' | 'price' | 'change';
+type SortDir = 'asc' | 'desc';
+
+const SORT_OPTIONS: { key: SortKey; label: string }[] = [
+  { key: 'name', label: 'Name' },
+  { key: 'price', label: 'Price' },
+  { key: 'change', label: '24h %' },
+];
 
 const TokenCard = memo(function TokenCard({ t, p, isFav, isLoggedIn, onToggle }: {
   t: typeof TOKENS[0];
@@ -54,18 +63,43 @@ export default function MarketPage() {
   const [query, setQuery] = useState('');
   const [showFavOnly, setShowFavOnly] = useState(false);
 
-  // Debounced-style filtering with useMemo
+  const [sortKey, setSortKey] = useState<SortKey>('name');
+  const [sortDir, setSortDir] = useState<SortDir>('asc');
+
+  const handleSort = useCallback((key: SortKey) => {
+    setSortKey(prev => {
+      if (prev === key) {
+        setSortDir(d => d === 'asc' ? 'desc' : 'asc');
+        return key;
+      }
+      setSortDir(key === 'price' || key === 'change' ? 'desc' : 'asc');
+      return key;
+    });
+  }, []);
+
   const lowerQuery = query.toLowerCase();
-  const filtered = useMemo(() => 
-    TOKENS.filter(t => {
+  const filtered = useMemo(() => {
+    const list = TOKENS.filter(t => {
       const matchesSearch =
         t.sym.toLowerCase().includes(lowerQuery) ||
         t.name.toLowerCase().includes(lowerQuery);
       const matchesFav = !showFavOnly || favorites.has(t.sym);
       return matchesSearch && matchesFav;
-    }),
-    [lowerQuery, showFavOnly, favorites]
-  );
+    });
+
+    return list.sort((a, b) => {
+      let cmp = 0;
+      const pa = prices[a.sym] || { usd: 0, chg: 0 };
+      const pb = prices[b.sym] || { usd: 0, chg: 0 };
+
+      switch (sortKey) {
+        case 'name': cmp = a.sym.localeCompare(b.sym); break;
+        case 'price': cmp = pa.usd - pb.usd; break;
+        case 'change': cmp = pa.chg - pb.chg; break;
+      }
+      return sortDir === 'asc' ? cmp : -cmp;
+    });
+  }, [lowerQuery, showFavOnly, favorites, prices, sortKey, sortDir]);
 
   // Stable toggle callbacks per token
   const handleToggle = useCallback((sym: string) => toggle(sym), [toggle]);
@@ -75,7 +109,7 @@ export default function MarketPage() {
       <div className="font-display font-black text-[2rem] tracking-[2px] mb-1.5">LIVE MARKET</div>
       <div className="font-mono text-[11px] text-muted-foreground tracking-wider mb-6">// REAL-TIME PRICES VIA COINGECKO API</div>
 
-      <div className="flex gap-3 mb-5">
+      <div className="flex gap-3 mb-3">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
           <input
@@ -99,6 +133,28 @@ export default function MarketPage() {
             WATCHLIST
           </button>
         )}
+      </div>
+
+      {/* Sort options */}
+      <div className="flex items-center gap-2 mb-5">
+        <ArrowUpDown size={13} className="text-muted-foreground" />
+        <span className="font-mono text-[10px] text-muted-foreground tracking-wider mr-1">SORT:</span>
+        {SORT_OPTIONS.map(opt => {
+          const active = sortKey === opt.key;
+          return (
+            <button
+              key={opt.key}
+              onClick={() => handleSort(opt.key)}
+              className={`font-mono text-[10px] tracking-wider px-2.5 py-1 rounded-lg border transition-colors ${
+                active
+                  ? 'bg-primary/15 border-primary/40 text-primary'
+                  : 'bg-card border-border text-muted-foreground hover:border-primary/25'
+              }`}
+            >
+              {opt.label} {active && (sortDir === 'asc' ? '↑' : '↓')}
+            </button>
+          );
+        })}
       </div>
 
       {pricesLoading && (
