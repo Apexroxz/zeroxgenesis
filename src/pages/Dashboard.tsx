@@ -74,6 +74,11 @@ export default function Dashboard() {
         </div>
       </div>
 
+      {/* Portfolio Chart */}
+      <div className="px-4 md:px-7 pb-3.5">
+        <PortfolioChart prices={prices} />
+      </div>
+
       {/* Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 px-4 md:px-7 pb-5 md:pb-7">
         <Card
