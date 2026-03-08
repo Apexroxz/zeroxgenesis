@@ -1,0 +1,183 @@
+import { useNavigate } from 'react-router-dom';
+import { useWallet } from '@/lib/wallet-context';
+import { TOKENS, BALANCES, fmtPrice, fmtChg } from '@/lib/tokens';
+
+export default function Dashboard() {
+  const navigate = useNavigate();
+  const { wallet, prices, txHistory, copyAddr } = useWallet();
+
+  const totalBalance = Object.entries(BALANCES).reduce((acc, [sym, amt]) => {
+    return acc + amt * (prices[sym]?.usd || 0);
+  }, 0);
+
+  const miniPriceSyms = ['BTC', 'ETH', 'SOL', 'BNB', 'MATIC'];
+
+  return (
+    <div className="relative z-[1] animate-fade-up">
+      {/* Hero */}
+      <div className="px-7 pt-10 pb-7 flex flex-col gap-1.5">
+        <div className="font-mono text-[11px] text-muted-foreground tracking-[2px] uppercase">// PORTFOLIO BALANCE</div>
+        <div className="font-display font-black text-[clamp(2.4rem,5vw,3.8rem)] tracking-tight leading-none">
+          $<span className="text-primary">{totalBalance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+        </div>
+        <div className="font-mono text-xs flex items-center gap-2 mt-1">
+          <span className="text-success">{wallet ? '↑ Portfolio loaded' : 'Connect wallet to view balance'}</span>
+        </div>
+      </div>
+
+      {/* Actions */}
+      <div className="flex gap-2.5 px-7 pb-7 flex-wrap">
+        {[
+          { icon: '↗', label: 'Send', action: () => navigate('/send') },
+          { icon: '⇄', label: 'Swap', action: () => navigate('/swap') },
+          { icon: '◎', label: 'Market', action: () => navigate('/market') },
+          { icon: '⎘', label: 'Receive', action: copyAddr },
+        ].map(a => (
+          <div
+            key={a.label}
+            onClick={a.action}
+            className="flex flex-col items-center gap-1.5 px-6 py-4 bg-card border border-border rounded-xl cursor-pointer transition-all min-w-[80px] hover:border-primary hover:bg-primary-dim hover:-translate-y-0.5"
+          >
+            <span className="text-[1.4rem]">{a.icon}</span>
+            <span className="font-mono text-[10px] text-muted-foreground tracking-wider uppercase">{a.label}</span>
+          </div>
+        ))}
+      </div>
+
+      {/* Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 px-7 pb-7">
+        {/* Holdings */}
+        <Card title="Holdings" action="↻ Refresh">
+          {Object.entries(BALANCES).map(([sym, amt]) => {
+            const tk = TOKENS.find(t => t.sym === sym);
+            const p = prices[sym] || { usd: 0, chg: 0 };
+            const val = (amt * p.usd).toFixed(2);
+            const up = p.chg >= 0;
+            return (
+              <div key={sym} className="flex items-center justify-between py-2.5 border-b border-border last:border-b-0">
+                <div className="flex items-center gap-2.5">
+                  <div
+                    className="w-[34px] h-[34px] rounded-full flex items-center justify-center text-base border"
+                    style={{ background: (tk?.color || '#333') + '22', color: tk?.color, borderColor: (tk?.color || '#fff') + '33' }}
+                  >
+                    {tk?.icon}
+                  </div>
+                  <div>
+                    <div className="font-display font-bold text-[15px] tracking-wider">{sym}</div>
+                    <div className="font-mono text-[10px] text-muted-foreground">{tk?.name}</div>
+                  </div>
+                </div>
+                <div className="text-right">
+                  <div className="font-mono text-[13px]">{amt}</div>
+                  <div className="font-mono text-[10px] text-muted-foreground">${val}</div>
+                  <div className={`font-mono text-[10px] ${up ? 'text-success' : 'text-destructive'}`}>{fmtChg(p.chg)}</div>
+                </div>
+              </div>
+            );
+          })}
+        </Card>
+
+        {/* Transactions */}
+        <Card title="Transactions" action="View on Explorer ↗">
+          {wallet ? txHistory.map((tx, i) => (
+            <div key={i} className="flex items-center justify-between py-2.5 border-b border-border last:border-b-0">
+              <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-sm border ${
+                tx.dir === 'out' ? 'bg-destructive/10 border-destructive/20' : 'bg-success-dim border-success/20'
+              }`}>
+                {tx.dir === 'out' ? '↗' : '↙'}
+              </div>
+              <div className="flex-1 mx-2.5">
+                <div className="font-mono text-[11px]">{tx.addr}</div>
+                <div className="font-mono text-[10px] text-faint mt-0.5">{tx.time}</div>
+              </div>
+              <div className="text-right">
+                <div className={`font-mono text-xs ${tx.dir === 'out' ? 'text-destructive' : 'text-success'}`}>{tx.amt}</div>
+                <div className="font-mono text-[9px] text-primary cursor-pointer mt-0.5">{tx.hash} ↗</div>
+              </div>
+            </div>
+          )) : (
+            <div className="font-mono text-[11px] text-faint py-5 text-center">Connect wallet to view transactions</div>
+          )}
+        </Card>
+
+        {/* Live Prices */}
+        <Card title="Live Prices" action="Full Market →" onAction={() => navigate('/market')}>
+          {miniPriceSyms.map(sym => {
+            const tk = TOKENS.find(t => t.sym === sym);
+            const p = prices[sym] || { usd: 0, chg: 0 };
+            const up = p.chg >= 0;
+            return (
+              <div key={sym} className="flex items-center justify-between py-2 border-b border-border last:border-b-0">
+                <div className="flex items-center gap-2">
+                  <span className="text-base">{tk?.icon}</span>
+                  <div>
+                    <div className="font-display font-bold text-sm tracking-wider">{sym}</div>
+                    <div className="font-mono text-[9px] text-muted-foreground">{tk?.name}</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-xs">{fmtPrice(p.usd)}</span>
+                  <span className={`font-mono text-[11px] px-2 py-0.5 rounded ${up ? 'text-success bg-success-dim' : 'text-destructive bg-destructive/10'}`}>
+                    {fmtChg(p.chg)}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </Card>
+
+        {/* Security */}
+        <Card title="Security" badge="● SECURE">
+          {[
+            { icon: '🔐', title: 'Non-Custodial', sub: 'You hold your keys' },
+            { icon: '🛡️', title: 'End-to-End Encrypted', sub: 'TLS 1.3 + wallet signing' },
+            { icon: '⛓️', title: 'On-chain Verification', sub: 'Every tx is immutable' },
+          ].map(s => (
+            <div key={s.title} className="flex items-center justify-between py-2 last:border-b-0">
+              <div className="flex items-center gap-2.5">
+                <div className="w-[34px] h-[34px] rounded-full flex items-center justify-center bg-success-dim text-success border border-success/20">
+                  {s.icon}
+                </div>
+                <div>
+                  <div className="font-display font-bold text-[13px] tracking-wider">{s.title}</div>
+                  <div className="font-mono text-[10px] text-muted-foreground">{s.sub}</div>
+                </div>
+              </div>
+              <span className="text-success font-mono text-[11px]">✓</span>
+            </div>
+          ))}
+        </Card>
+      </div>
+
+      {/* Security Strip */}
+      <div className="flex items-center justify-center gap-5 px-7 py-2.5 border-t border-border bg-muted flex-wrap">
+        {['🔒 NON-CUSTODIAL', '⛓️ ON-CHAIN', '🌐 CENSORSHIP-RESISTANT', '🔐 ENCRYPTED', '⚡ PERMISSIONLESS'].map(s => (
+          <div key={s} className="flex items-center gap-1.5 font-mono text-[9px] text-faint tracking-wider">{s}</div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function Card({ title, action, badge, onAction, children }: {
+  title: string;
+  action?: string;
+  badge?: string;
+  onAction?: () => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <div className="bg-card border border-border rounded-[14px] overflow-hidden">
+      <div className="flex items-center justify-between px-[18px] py-3.5 border-b border-border bg-muted">
+        <span className="font-mono text-[11px] tracking-[2px] text-muted-foreground uppercase">{title}</span>
+        {action && (
+          <span className="font-mono text-[10px] text-primary cursor-pointer tracking-wider hover:underline" onClick={onAction}>
+            {action}
+          </span>
+        )}
+        {badge && <span className="font-mono text-[10px] text-success">{badge}</span>}
+      </div>
+      <div className="px-[18px] py-4">{children}</div>
+    </div>
+  );
+}
