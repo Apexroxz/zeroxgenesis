@@ -38,6 +38,7 @@ const App = () => (
               <Route path="/send" element={<ProtectedRoute><SendPage /></ProtectedRoute>} />
               <Route path="/swap" element={<ProtectedRoute><SwapPage /></ProtectedRoute>} />
               <Route path="/market" element={<ProtectedRoute><MarketPage /></ProtectedRoute>} />
+              <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
