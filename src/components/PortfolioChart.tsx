@@ -58,7 +58,7 @@ export const PortfolioChart = memo(function PortfolioChart({
   const fillId = 'portfolioGradient';
 
   return (
-    <div className="bg-card border border-border rounded-2xl overflow-hidden">
+    <div className="bg-card border border-border rounded-2xl overflow-hidden" style={{ contain: 'layout style paint' }}>
       <div className="flex items-center justify-between px-5 py-3.5 border-b border-border">
         <span className="font-semibold text-sm">Portfolio · 30D</span>
         <span className={`text-xs font-medium ${isUp ? 'text-success' : 'text-destructive'}`}>
