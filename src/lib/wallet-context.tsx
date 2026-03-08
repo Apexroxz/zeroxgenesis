@@ -83,11 +83,10 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (!user) return;
     loadPrices();
     const interval = setInterval(loadPrices, 30000);
     return () => clearInterval(interval);
-  }, [loadPrices, user]);
+  }, [loadPrices]);
 
   const connectWallet = useCallback(() => {
     if (wallet) return;
