@@ -15,6 +15,7 @@ const SendPage = lazy(() => import("@/pages/SendPage"));
 const SwapPage = lazy(() => import("@/pages/SwapPage"));
 const MarketPage = lazy(() => import("@/pages/MarketPage"));
 const AuthPage = lazy(() => import("@/pages/AuthPage"));
+const ResetPasswordPage = lazy(() => import("@/pages/ResetPasswordPage"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
 const queryClient = new QueryClient();
@@ -31,6 +32,7 @@ const App = () => (
           <Suspense fallback={<div className="min-h-screen" />}>
             <Routes>
               <Route path="/auth" element={<AuthPage />} />
+              <Route path="/reset-password" element={<ResetPasswordPage />} />
               <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
               <Route path="/send" element={<ProtectedRoute><SendPage /></ProtectedRoute>} />
               <Route path="/swap" element={<ProtectedRoute><SwapPage /></ProtectedRoute>} />
