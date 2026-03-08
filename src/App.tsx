@@ -15,6 +15,8 @@ const Dashboard = lazy(() => import("@/pages/Dashboard"));
 const SendPage = lazy(() => import("@/pages/SendPage"));
 const SwapPage = lazy(() => import("@/pages/SwapPage"));
 const MarketPage = lazy(() => import("@/pages/MarketPage"));
+const InvestPage = lazy(() => import("@/pages/InvestPage"));
+const EarnPage = lazy(() => import("@/pages/EarnPage"));
 const AuthPage = lazy(() => import("@/pages/AuthPage"));
 const ResetPasswordPage = lazy(() => import("@/pages/ResetPasswordPage"));
 const ProfilePage = lazy(() => import("@/pages/ProfilePage"));
