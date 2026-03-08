@@ -26,7 +26,7 @@ export default function Navbar() {
   if (location.pathname === '/auth') return null;
 
   return (
-    <nav className="sticky top-0 z-[200] flex items-center justify-between px-4 md:px-7 h-[60px] bg-background/92 backdrop-blur-[24px] border-b border-border">
+    <nav className="sticky top-0 z-[200] flex items-center justify-between px-4 md:px-7 h-[56px] md:h-[60px] bg-background/92 backdrop-blur-[24px] border-b border-border">
       <Link to="/" className="flex items-center gap-2.5 no-underline">
         <svg className="w-5 h-[34px] shrink-0" viewBox="0 0 120 200" fill="none">
           <path d="M60 5 L85 130 L60 115 L35 130 Z" fill="hsl(12, 82%, 51%)" />
