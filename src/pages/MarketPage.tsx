@@ -1,42 +1,78 @@
 import { useState } from 'react';
-import { Search } from 'lucide-react';
+import { Search, Star } from 'lucide-react';
 import { useWallet } from '@/lib/wallet-context';
 import { TOKENS, fmtPrice, fmtChg } from '@/lib/tokens';
+import { useWatchlist } from '@/hooks/use-watchlist';
 
 export default function MarketPage() {
   const { prices } = useWallet();
+  const { favorites, toggle, isLoggedIn } = useWatchlist();
   const [query, setQuery] = useState('');
+  const [showFavOnly, setShowFavOnly] = useState(false);
 
-  const filtered = TOKENS.filter(t =>
-    t.sym.toLowerCase().includes(query.toLowerCase()) ||
-    t.name.toLowerCase().includes(query.toLowerCase())
-  );
+  const filtered = TOKENS.filter(t => {
+    const matchesSearch =
+      t.sym.toLowerCase().includes(query.toLowerCase()) ||
+      t.name.toLowerCase().includes(query.toLowerCase());
+    const matchesFav = !showFavOnly || favorites.has(t.sym);
+    return matchesSearch && matchesFav;
+  });
 
   return (
     <div className="relative z-[1] animate-fade-up max-w-[900px] mx-auto px-4 md:px-5 py-6 md:py-8 pb-[60px]">
       <div className="font-display font-black text-[2rem] tracking-[2px] mb-1.5">LIVE MARKET</div>
       <div className="font-mono text-[11px] text-muted-foreground tracking-wider mb-6">// REAL-TIME PRICES VIA COINGECKO API</div>
 
-      <div className="relative mb-5">
-        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
-        <input
-          type="text"
-          value={query}
-          onChange={e => setQuery(e.target.value)}
-          placeholder="Search token..."
-          className="w-full bg-card border border-border rounded-xl pl-10 pr-4 py-2.5 font-mono text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors"
-        />
+      <div className="flex gap-3 mb-5">
+        <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
+          <input
+            type="text"
+            value={query}
+            onChange={e => setQuery(e.target.value)}
+            placeholder="Search token..."
+            className="w-full bg-card border border-border rounded-xl pl-10 pr-4 py-2.5 font-mono text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-primary/50 transition-colors"
+          />
+        </div>
+        {isLoggedIn && (
+          <button
+            onClick={() => setShowFavOnly(f => !f)}
+            className={`flex items-center gap-2 px-4 rounded-xl border font-mono text-xs tracking-wider transition-colors ${
+              showFavOnly
+                ? 'bg-primary/15 border-primary/40 text-primary'
+                : 'bg-card border-border text-muted-foreground hover:border-primary/25'
+            }`}
+          >
+            <Star size={14} className={showFavOnly ? 'fill-primary' : ''} />
+            WATCHLIST
+          </button>
+        )}
       </div>
 
       <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3">
         {filtered.length === 0 && (
-          <div className="col-span-full text-center font-mono text-sm text-muted-foreground py-12">No tokens found.</div>
+          <div className="col-span-full text-center font-mono text-sm text-muted-foreground py-12">
+            {showFavOnly ? 'No favorites yet. Star tokens to add them.' : 'No tokens found.'}
+          </div>
         )}
         {filtered.map(t => {
           const p = prices[t.sym] || { usd: 0, chg: 0 };
           const up = p.chg >= 0;
+          const isFav = favorites.has(t.sym);
           return (
-            <div key={t.sym} className="bg-card border border-border rounded-xl p-4 transition-colors cursor-default hover:border-primary/25">
+            <div key={t.sym} className="bg-card border border-border rounded-xl p-4 transition-colors cursor-default hover:border-primary/25 relative group">
+              {isLoggedIn && (
+                <button
+                  onClick={() => toggle(t.sym)}
+                  className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity"
+                  title={isFav ? 'Remove from watchlist' : 'Add to watchlist'}
+                >
+                  <Star
+                    size={16}
+                    className={isFav ? 'fill-primary text-primary' : 'text-muted-foreground hover:text-primary'}
+                  />
+                </button>
+              )}
               <div className="flex items-center justify-between mb-2.5">
                 <div className="flex items-center gap-2.5">
                   <div
