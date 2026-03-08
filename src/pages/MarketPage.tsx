@@ -241,7 +241,7 @@ export default function MarketPage() {
       )}
 
       {viewMode === 'grid' ? (
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {filtered.map(t => {
             const p = prices[t.sym] || { usd: 0, chg: 0 };
             return (
