@@ -90,10 +90,12 @@ export default function Navbar() {
         <Sheet open={open} onOpenChange={setOpen}>
           <SheetTrigger asChild>
             <button
-              className="w-8 h-8 flex items-center justify-center rounded-lg bg-muted/60 border border-border/40 text-muted-foreground hover:text-primary transition-all cursor-pointer"
+              className="w-8 h-8 flex flex-col items-center justify-center gap-[5px] rounded-lg bg-muted/60 border border-border/40 text-muted-foreground hover:text-primary transition-all cursor-pointer"
               aria-label="Open menu"
             >
-              <Menu size={16} />
+              <span className={`block w-3.5 h-[1.5px] bg-current rounded-full transition-all duration-300 origin-center ${open ? 'translate-y-[6.5px] rotate-45' : ''}`} />
+              <span className={`block w-3.5 h-[1.5px] bg-current rounded-full transition-all duration-300 ${open ? 'opacity-0 scale-x-0' : ''}`} />
+              <span className={`block w-3.5 h-[1.5px] bg-current rounded-full transition-all duration-300 origin-center ${open ? '-translate-y-[6.5px] -rotate-45' : ''}`} />
             </button>
           </SheetTrigger>
           <SheetContent side="right" className="w-[280px] bg-background/98 backdrop-blur-xl border-border/60 p-0 z-[300]">
