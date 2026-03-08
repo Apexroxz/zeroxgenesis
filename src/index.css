@@ -86,12 +86,12 @@
     --card-foreground: 210 20% 96%;
     --popover: 220 20% 16%;
     --popover-foreground: 210 20% 96%;
-    --primary: 174 72% 46%;
-    --primary-foreground: 210 40% 8%;
-    --primary-light: 174 72% 56%;
-    --primary-dark: 174 65% 36%;
-    --primary-dim: 174 72% 46% / 0.12;
-    --primary-glow: 174 72% 46% / 0.3;
+    --primary: 12 82% 51%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 12 100% 59%;
+    --primary-dark: 12 85% 41%;
+    --primary-dim: 12 82% 51% / 0.12;
+    --primary-glow: 12 82% 51% / 0.3;
     --secondary: 220 15% 25%;
     --secondary-foreground: 210 20% 96%;
     --muted: 220 15% 18%;
