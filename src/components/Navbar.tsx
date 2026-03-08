@@ -3,8 +3,8 @@ import { Link, useLocation } from 'react-router-dom';
 import { useWallet } from '@/lib/wallet-context';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/hooks/use-auth';
-import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
 import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
+import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
 
 const NAV_ITEMS = [
   { label: 'Dashboard', path: '/' },
@@ -64,6 +64,36 @@ export default function Navbar() {
         })}
       </div>
 
+      {/* Mobile actions (no hamburger — bottom tabs handle navigation) */}
+      <div className="flex md:hidden items-center gap-1.5">
+        <button
+          onClick={toggleTheme}
+          className="w-8 h-8 flex items-center justify-center rounded-lg bg-muted/60 border border-border/40 text-muted-foreground hover:text-primary transition-all cursor-pointer"
+          aria-label="Toggle theme"
+        >
+          {theme === 'dark' ? (
+            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <circle cx="12" cy="12" r="5" /><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+            </svg>
+          ) : (
+            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+              <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+          )}
+        </button>
+
+        <button
+          onClick={wallet ? copyAddr : connectWallet}
+          className={`text-[10px] font-semibold tracking-wide px-3 py-1.5 rounded-lg border-none cursor-pointer transition-all ${
+            wallet
+              ? 'bg-primary/10 text-primary border border-solid border-primary/20'
+              : 'bg-primary text-primary-foreground shadow-[0_0_12px_hsl(var(--primary-glow))]'
+          }`}
+        >
+          {shortWallet || 'Connect'}
+        </button>
+      </div>
+
       {/* Desktop wallet + auth */}
       <div className="hidden md:flex items-center gap-2">
         <button
@@ -121,103 +151,6 @@ export default function Navbar() {
           </>
         )}
       </div>
-
-      {/* Mobile hamburger */}
-      <Sheet open={open} onOpenChange={setOpen}>
-        <SheetTrigger asChild>
-          <button className="md:hidden flex flex-col gap-[5px] p-2 bg-transparent border-none cursor-pointer" aria-label="Menu">
-            <span className="block w-5 h-[2px] bg-foreground rounded" />
-            <span className="block w-5 h-[2px] bg-foreground rounded" />
-            <span className="block w-5 h-[2px] bg-foreground rounded" />
-          </button>
-        </SheetTrigger>
-        <SheetContent side="right" className="bg-background border-border/60 w-[280px] pt-10">
-          <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-
-          {/* Wallet status */}
-          <div className="mb-6 px-2">
-            <div className="text-[10px] font-medium flex items-center gap-1.5 px-3 py-[6px] rounded-lg bg-muted/60 border border-border/40 text-muted-foreground mb-3">
-              <span className={`w-1.5 h-1.5 rounded-full transition-colors ${wallet ? 'bg-primary animate-pulse-dot' : 'bg-faint'}`} />
-              <span>{wallet ? 'Ethereum' : 'Not connected'}</span>
-            </div>
-            <button
-              onClick={() => { wallet ? copyAddr() : connectWallet(); setOpen(false); }}
-              className={`w-full text-[11px] font-semibold tracking-wide px-4 py-2.5 rounded-lg border-none cursor-pointer transition-all ${
-                wallet
-                  ? 'bg-primary/10 text-primary border border-solid border-primary/20'
-                  : 'bg-primary text-primary-foreground hover:bg-primary-light shadow-[0_0_16px_hsl(var(--primary-glow))]'
-              }`}
-            >
-              {shortWallet || 'Connect Wallet'}
-            </button>
-          </div>
-
-          {/* Theme toggle */}
-          <div className="px-2 mb-4">
-            <button
-              onClick={toggleTheme}
-              className="w-full flex items-center gap-2.5 text-[11px] font-medium tracking-wide px-4 py-3 rounded-lg bg-muted/60 border border-border/40 text-muted-foreground hover:text-primary hover:bg-primary/10 hover:border-primary/20 transition-all cursor-pointer"
-            >
-              {theme === 'dark' ? (
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <circle cx="12" cy="12" r="5" /><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
-                </svg>
-              ) : (
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
-                </svg>
-              )}
-              {theme === 'dark' ? 'LIGHT MODE' : 'DARK MODE'}
-            </button>
-          </div>
-
-          {/* Nav links */}
-          <div className="flex flex-col gap-0.5 px-2">
-            {NAV_ITEMS.map(item => {
-              const isActive = location.pathname === item.path;
-              return (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  onClick={() => setOpen(false)}
-                  className={`text-[12px] font-medium tracking-wide px-4 py-3 rounded-lg uppercase transition-all no-underline ${
-                    isActive
-                      ? 'text-primary bg-primary/10 border border-solid border-primary/20'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-muted/60 border border-transparent'
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </div>
-
-          {/* Profile & Sign out */}
-          {user && (
-            <div className="px-2 mt-4 flex flex-col gap-2">
-              <Link
-                to="/profile"
-                onClick={() => setOpen(false)}
-                className="w-full flex items-center gap-2.5 text-[11px] font-medium tracking-wide px-4 py-3 rounded-lg bg-muted/60 border border-border/40 text-muted-foreground hover:text-foreground hover:bg-primary/5 transition-all no-underline"
-              >
-                <Avatar className="w-6 h-6">
-                  {profile?.avatar_url && <AvatarImage src={profile.avatar_url} alt="Avatar" />}
-                  <AvatarFallback className="text-[9px] bg-primary/15 text-primary font-semibold">
-                    {(profile?.display_name || user.email || '?')[0].toUpperCase()}
-                  </AvatarFallback>
-                </Avatar>
-                <span className="truncate">{profile?.display_name || 'PROFILE'}</span>
-              </Link>
-              <button
-                onClick={() => { signOut(); setOpen(false); }}
-                className="w-full text-[11px] font-medium tracking-wide px-4 py-3 rounded-lg bg-muted/60 border border-border/40 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all cursor-pointer"
-              >
-                SIGN OUT
-              </button>
-            </div>
-          )}
-        </SheetContent>
-      </Sheet>
     </nav>
   );
 }
