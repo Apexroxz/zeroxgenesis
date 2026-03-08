@@ -32,12 +32,7 @@ export const TOKENS: Token[] = [
   { id: 'dai', sym: 'DAI', name: 'Dai', icon: '◉', color: '#f5ac37' },
 ];
 
-export const BALANCES: Record<string, number> = {
-  ETH: 1.428,
-  USDC: 2340,
-  MATIC: 840,
-  USDT: 500,
-};
+export const BALANCES: Record<string, number> = {};
 
 export interface PriceInfo {
   usd: number;

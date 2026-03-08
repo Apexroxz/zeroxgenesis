@@ -4,7 +4,7 @@ import { TOKENS, BALANCES, fmtPrice, fmtChg } from '@/lib/tokens';
 import { memo, useMemo } from 'react';
 import { useAuth } from '@/hooks/use-auth';
 import { PortfolioChart } from '@/components/PortfolioChart';
-import { ArrowUpRight, ArrowDownLeft, ArrowLeftRight, TrendingUp, ChevronRight, Eye } from 'lucide-react';
+import { ArrowUpRight, ArrowDownLeft, ArrowLeftRight, TrendingUp, ChevronRight, Eye, Wallet, Clock } from 'lucide-react';
 
 const MINI_PRICE_SYMS = ['BTC', 'ETH', 'SOL', 'BNB', 'XRP'] as const;
 const TOKEN_MAP = new Map(TOKENS.map(t => [t.sym, t]));
@@ -168,32 +168,42 @@ export default function Dashboard() {
             )}
           </div>
           <div className="divide-y divide-border">
-            {BALANCE_ENTRIES.map(([sym, amt]) => {
-              const tk = TOKEN_MAP.get(sym);
-              const p = prices[sym] || { usd: 0, chg: 0 };
-              const val = (amt * p.usd).toFixed(2);
-              const up = p.chg >= 0;
-              return (
-                <div key={sym} className="flex items-center justify-between px-5 py-3.5">
-                  <div className="flex items-center gap-3">
-                    <div
-                      className="w-9 h-9 rounded-full flex items-center justify-center text-base border"
-                      style={{ background: (tk?.color || '#333') + '22', color: tk?.color, borderColor: (tk?.color || '#fff') + '33' }}
-                    >
-                      {tk?.icon}
-                    </div>
-                    <div>
-                      <div className="font-semibold text-sm">{sym}</div>
-                      <div className="text-xs text-muted-foreground">{tk?.name}</div>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <div className="font-semibold text-sm">${val}</div>
-                    <div className={`text-xs ${up ? 'text-success' : 'text-destructive'}`}>{fmtChg(p.chg)}</div>
-                  </div>
+            {BALANCE_ENTRIES.length === 0 ? (
+              <div className="flex flex-col items-center justify-center py-10 px-5 text-center">
+                <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center mb-3">
+                  <Wallet size={20} className="text-muted-foreground" />
                 </div>
-              );
-            })}
+                <p className="text-sm font-medium text-muted-foreground mb-1">No holdings yet</p>
+                <p className="text-xs text-muted-foreground/70">Connect your wallet and deposit tokens to see them here</p>
+              </div>
+            ) : (
+              BALANCE_ENTRIES.map(([sym, amt]) => {
+                const tk = TOKEN_MAP.get(sym);
+                const p = prices[sym] || { usd: 0, chg: 0 };
+                const val = (amt * p.usd).toFixed(2);
+                const up = p.chg >= 0;
+                return (
+                  <div key={sym} className="flex items-center justify-between px-5 py-3.5">
+                    <div className="flex items-center gap-3">
+                      <div
+                        className="w-9 h-9 rounded-full flex items-center justify-center text-base border"
+                        style={{ background: (tk?.color || '#333') + '22', color: tk?.color, borderColor: (tk?.color || '#fff') + '33' }}
+                      >
+                        {tk?.icon}
+                      </div>
+                      <div>
+                        <div className="font-semibold text-sm">{sym}</div>
+                        <div className="text-xs text-muted-foreground">{tk?.name}</div>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="font-semibold text-sm">${val}</div>
+                      <div className={`text-xs ${up ? 'text-success' : 'text-destructive'}`}>{fmtChg(p.chg)}</div>
+                    </div>
+                  </div>
+                );
+              })
+            )}
           </div>
         </div>
       </div>
@@ -206,23 +216,33 @@ export default function Dashboard() {
             <span className="text-xs text-primary font-medium">View All</span>
           </div>
           <div className="divide-y divide-border">
-            {txHistory.slice(0, 3).map((tx, i) => (
-              <div key={i} className="flex items-center gap-3 px-5 py-3.5">
-                <div className={`w-9 h-9 rounded-full flex items-center justify-center text-sm ${
-                  tx.dir === 'out' ? 'bg-destructive/10 text-destructive' : 'bg-success/10 text-success'
-                }`}>
-                  {tx.dir === 'out' ? <ArrowUpRight size={16} /> : <ArrowDownLeft size={16} />}
+            {txHistory.length === 0 ? (
+              <div className="flex flex-col items-center justify-center py-10 px-5 text-center">
+                <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center mb-3">
+                  <Clock size={20} className="text-muted-foreground" />
                 </div>
-                <div className="flex-1 min-w-0">
-                  <div className="font-medium text-sm">{tx.dir === 'out' ? 'Sent' : 'Received'}</div>
-                  <div className="text-xs text-muted-foreground">{tx.time}</div>
-                </div>
-                <div className="text-right">
-                  <div className={`font-medium text-sm ${tx.dir === 'out' ? 'text-destructive' : 'text-success'}`}>{tx.amt}</div>
-                  <div className="text-[10px] text-muted-foreground">{tx.addr}</div>
-                </div>
+                <p className="text-sm font-medium text-muted-foreground mb-1">No activity yet</p>
+                <p className="text-xs text-muted-foreground/70">Your transactions will appear here</p>
               </div>
-            ))}
+            ) : (
+              txHistory.slice(0, 3).map((tx, i) => (
+                <div key={i} className="flex items-center gap-3 px-5 py-3.5">
+                  <div className={`w-9 h-9 rounded-full flex items-center justify-center text-sm ${
+                    tx.dir === 'out' ? 'bg-destructive/10 text-destructive' : 'bg-success/10 text-success'
+                  }`}>
+                    {tx.dir === 'out' ? <ArrowUpRight size={16} /> : <ArrowDownLeft size={16} />}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="font-medium text-sm">{tx.dir === 'out' ? 'Sent' : 'Received'}</div>
+                    <div className="text-xs text-muted-foreground">{tx.time}</div>
+                  </div>
+                  <div className="text-right">
+                    <div className={`font-medium text-sm ${tx.dir === 'out' ? 'text-destructive' : 'text-success'}`}>{tx.amt}</div>
+                    <div className="text-[10px] text-muted-foreground">{tx.addr}</div>
+                  </div>
+                </div>
+              ))
+            )}
           </div>
         </div>
       </div>
