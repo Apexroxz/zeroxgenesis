@@ -24,6 +24,7 @@ const NotFound = lazy(() => import("@/pages/NotFound"));
 
 const queryClient = new QueryClient();
 
+// App root
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
