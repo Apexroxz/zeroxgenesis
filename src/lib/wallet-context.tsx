@@ -52,7 +52,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
       const data = await res.json();
       const newPrices: Record<string, PriceInfo> = { ...FALLBACK_PRICES };
       TOKENS.forEach(t => {
-        if (data[t.id]) {
+        if (data[t.id] && data[t.id].usd != null) {
           newPrices[t.sym] = { usd: data[t.id].usd, chg: data[t.id].usd_24h_change || 0 };
         }
       });
