@@ -34,6 +34,7 @@ export function useWallet() {
 }
 
 export function WalletProvider({ children }: { children: React.ReactNode }) {
+  const { user } = useAuth();
   const [wallet, setWallet] = useState<string | null>(null);
   const [prices, setPrices] = useState<Record<string, PriceInfo>>(FALLBACK_PRICES);
   const [pricesCached, setPricesCached] = useState(true);
