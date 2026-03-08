@@ -5,7 +5,7 @@ export default function MarketPage() {
   const { prices } = useWallet();
 
   return (
-    <div className="relative z-[1] animate-fade-up max-w-[900px] mx-auto px-5 py-8 pb-[60px]">
+    <div className="relative z-[1] animate-fade-up max-w-[900px] mx-auto px-4 md:px-5 py-6 md:py-8 pb-[60px]">
       <div className="font-display font-black text-[2rem] tracking-[2px] mb-1.5">LIVE MARKET</div>
       <div className="font-mono text-[11px] text-muted-foreground tracking-wider mb-6">// REAL-TIME PRICES VIA COINGECKO API</div>
 

@@ -150,7 +150,7 @@ export default function Dashboard() {
       </div>
 
       {/* Security Strip */}
-      <div className="flex items-center justify-center gap-5 px-7 py-2.5 border-t border-border bg-muted flex-wrap">
+      <div className="flex items-center justify-center gap-3 md:gap-5 px-4 md:px-7 py-2.5 border-t border-border bg-muted flex-wrap">
         {['🔒 NON-CUSTODIAL', '⛓️ ON-CHAIN', '🌐 CENSORSHIP-RESISTANT', '🔐 ENCRYPTED', '⚡ PERMISSIONLESS'].map(s => (
           <div key={s} className="flex items-center gap-1.5 font-mono text-[9px] text-faint tracking-wider">{s}</div>
         ))}
