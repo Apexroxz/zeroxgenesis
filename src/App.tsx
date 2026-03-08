@@ -32,6 +32,7 @@ const App = () => (
           <Suspense fallback={<div className="min-h-screen" />}>
             <Routes>
               <Route path="/auth" element={<AuthPage />} />
+              <Route path="/reset-password" element={<ResetPasswordPage />} />
               <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
               <Route path="/send" element={<ProtectedRoute><SendPage /></ProtectedRoute>} />
               <Route path="/swap" element={<ProtectedRoute><SwapPage /></ProtectedRoute>} />
