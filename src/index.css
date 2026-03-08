@@ -110,9 +110,9 @@
     --chart-5: 220 15% 45%;
     --sidebar: 220 22% 11%;
     --sidebar-foreground: 210 20% 96%;
-    --sidebar-primary: 174 72% 46%;
-    --sidebar-primary-foreground: 210 40% 8%;
-    --sidebar-accent: 174 72% 56%;
+    --sidebar-primary: 12 82% 51%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 12 100% 59%;
     --sidebar-accent-foreground: 220 25% 10%;
     --sidebar-border: 220 15% 20%;
     --sidebar-ring: 174 72% 46%;
