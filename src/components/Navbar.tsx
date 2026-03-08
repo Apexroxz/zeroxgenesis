@@ -91,12 +91,20 @@ export default function Navbar() {
           {shortWallet || 'Connect Wallet'}
         </button>
         {user && (
-          <button
-            onClick={signOut}
-            className="font-mono text-[10px] tracking-wider px-3 py-2 rounded-md bg-muted border border-border text-muted-foreground hover:text-foreground hover:bg-card transition-all cursor-pointer"
-          >
-            Sign Out
-          </button>
+          <>
+            <Link
+              to="/profile"
+              className="font-mono text-[10px] tracking-wider px-3 py-2 rounded-md bg-muted border border-border text-muted-foreground hover:text-foreground hover:bg-card transition-all no-underline"
+            >
+              Profile
+            </Link>
+            <button
+              onClick={signOut}
+              className="font-mono text-[10px] tracking-wider px-3 py-2 rounded-md bg-muted border border-border text-muted-foreground hover:text-foreground hover:bg-card transition-all cursor-pointer"
+            >
+              Sign Out
+            </button>
+          </>
         )}
       </div>
 
@@ -170,9 +178,16 @@ export default function Navbar() {
             })}
           </div>
 
-          {/* Sign out */}
+          {/* Profile & Sign out */}
           {user && (
-            <div className="px-2 mt-4">
+            <div className="px-2 mt-4 flex flex-col gap-2">
+              <Link
+                to="/profile"
+                onClick={() => setOpen(false)}
+                className="w-full font-mono text-[11px] tracking-wider px-4 py-3 rounded-md bg-muted border border-border text-muted-foreground hover:text-foreground transition-all no-underline text-center"
+              >
+                PROFILE
+              </Link>
               <button
                 onClick={() => { signOut(); setOpen(false); }}
                 className="w-full font-mono text-[11px] tracking-wider px-4 py-3 rounded-md bg-muted border border-border text-muted-foreground hover:text-destructive transition-all cursor-pointer"
