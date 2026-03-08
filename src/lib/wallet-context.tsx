@@ -35,7 +35,6 @@ export function useWallet() {
 const POLL_INTERVAL = 60_000; // 60s instead of 30s to reduce API calls
 
 export function WalletProvider({ children }: { children: React.ReactNode }) {
-  const { user } = useAuth();
   const [wallet, setWallet] = useState<string | null>(null);
   const [prices, setPrices] = useState<Record<string, PriceInfo>>(FALLBACK_PRICES);
   const [pricesCached, setPricesCached] = useState(true);
