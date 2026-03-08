@@ -8,12 +8,13 @@ import { WalletProvider } from "@/lib/wallet-context";
 import Navbar from "@/components/Navbar";
 import Notification from "@/components/Notification";
 import Footer from "@/components/Footer";
+import ProtectedRoute from "@/components/ProtectedRoute";
 
-// Lazy load route components to reduce unused JS on initial render
 const Dashboard = lazy(() => import("@/pages/Dashboard"));
 const SendPage = lazy(() => import("@/pages/SendPage"));
 const SwapPage = lazy(() => import("@/pages/SwapPage"));
 const MarketPage = lazy(() => import("@/pages/MarketPage"));
+const AuthPage = lazy(() => import("@/pages/AuthPage"));
 const NotFound = lazy(() => import("@/pages/NotFound"));
 
 const queryClient = new QueryClient();
@@ -29,10 +30,11 @@ const App = () => (
           <Notification />
           <Suspense fallback={<div className="min-h-screen" />}>
             <Routes>
-              <Route path="/" element={<Dashboard />} />
-              <Route path="/send" element={<SendPage />} />
-              <Route path="/swap" element={<SwapPage />} />
-              <Route path="/market" element={<MarketPage />} />
+              <Route path="/auth" element={<AuthPage />} />
+              <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+              <Route path="/send" element={<ProtectedRoute><SendPage /></ProtectedRoute>} />
+              <Route path="/swap" element={<ProtectedRoute><SwapPage /></ProtectedRoute>} />
+              <Route path="/market" element={<ProtectedRoute><MarketPage /></ProtectedRoute>} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

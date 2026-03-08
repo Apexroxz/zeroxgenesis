@@ -8,12 +8,38 @@ const ALLOWED_IDS = new Set([
   'binancecoin', 'solana', 'bitcoin', 'chainlink', 'uniswap',
 ]);
 
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
   }
 
   try {
+    // Verify JWT
+    const authHeader = req.headers.get('Authorization');
+    if (!authHeader?.startsWith('Bearer ')) {
+      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+        status: 401,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    const supabase = createClient(
+      Deno.env.get('SUPABASE_URL')!,
+      Deno.env.get('SUPABASE_ANON_KEY')!,
+      { global: { headers: { Authorization: authHeader } } }
+    );
+
+    const token = authHeader.replace('Bearer ', '');
+    const { data: claimsData, error: claimsError } = await supabase.auth.getClaims(token);
+    if (claimsError || !claimsData?.claims) {
+      return new Response(JSON.stringify({ error: 'Unauthorized' }), {
+        status: 401,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
     const { ids } = await req.json();
     if (!ids || typeof ids !== 'string') {
       return new Response(JSON.stringify({ error: 'Invalid request' }), {
@@ -22,7 +48,6 @@ Deno.serve(async (req) => {
       });
     }
 
-    // Whitelist validation — only allow known token IDs
     const requested = ids.split(',').map(s => s.trim());
     const safe = requested.filter(id => ALLOWED_IDS.has(id));
     if (safe.length === 0) {
