@@ -48,11 +48,11 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
 
   const loadPrices = useCallback(async () => {
     const ids = TOKENS.map(t => t.id).join(',');
-    const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID || 'atzleqoecbmsouwjagkq';
-    const edgeUrl = `https://${projectId}.supabase.co/functions/v1/coingecko-prices?ids=${encodeURIComponent(ids)}`;
     try {
-      const res = await fetch(edgeUrl);
-      const data = await res.json();
+      const { data, error } = await supabase.functions.invoke('coingecko-prices', {
+        body: { ids },
+      });
+      if (error || !data) throw new Error('Edge function error');
       const newPrices: Record<string, PriceInfo> = { ...FALLBACK_PRICES };
       TOKENS.forEach(t => {
         if (data[t.id] && data[t.id].usd != null) {
