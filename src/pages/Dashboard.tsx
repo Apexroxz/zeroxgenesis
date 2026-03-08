@@ -18,11 +18,13 @@ export default function Dashboard() {
       <div className="px-4 md:px-7 pt-8 md:pt-10 pb-5 md:pb-7 flex flex-col gap-1.5">
         <div className="font-mono text-[11px] text-muted-foreground tracking-[2px] uppercase">// PORTFOLIO BALANCE</div>
         <div className="font-display font-black text-[clamp(2.4rem,5vw,3.8rem)] tracking-tight leading-none">
-          $<span className="text-primary">{totalBalance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
+          $<span className="text-primary">{(wallet ? totalBalance : 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
         </div>
-        <div className="font-mono text-xs flex items-center gap-2 mt-1">
-          <span className="text-success">{wallet ? '↑ Portfolio loaded' : 'Connect wallet to view balance'}</span>
-        </div>
+        {!wallet && (
+          <div className="font-mono text-xs flex items-center gap-2 mt-1">
+            <span className="text-success">Connect wallet to view balance</span>
+          </div>
+        )}
       </div>
 
       {/* Actions */}
