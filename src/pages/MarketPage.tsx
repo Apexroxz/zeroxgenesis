@@ -1,11 +1,55 @@
-import { useState } from 'react';
+import { useState, memo } from 'react';
 import { Search, Star } from 'lucide-react';
 import { useWallet } from '@/lib/wallet-context';
 import { TOKENS, fmtPrice, fmtChg } from '@/lib/tokens';
 import { useWatchlist } from '@/hooks/use-watchlist';
 
+const TokenCard = memo(function TokenCard({ t, p, isFav, isLoggedIn, toggle }: {
+  t: typeof TOKENS[0];
+  p: { usd: number; chg: number };
+  isFav: boolean;
+  isLoggedIn: boolean;
+  toggle: (sym: string) => void;
+}) {
+  const up = p.chg >= 0;
+  return (
+    <div className="bg-card border border-border rounded-xl p-4 transition-colors cursor-default hover:border-primary/25 relative group">
+      {isLoggedIn && (
+        <button
+          onClick={() => toggle(t.sym)}
+          className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity"
+          title={isFav ? 'Remove from watchlist' : 'Add to watchlist'}
+        >
+          <Star
+            size={16}
+            className={isFav ? 'fill-primary text-primary' : 'text-muted-foreground hover:text-primary'}
+          />
+        </button>
+      )}
+      <div className="flex items-center justify-between mb-2.5">
+        <div className="flex items-center gap-2.5">
+          <div
+            className="w-9 h-9 rounded-full flex items-center justify-center text-lg border"
+            style={{ background: t.color + '22', color: t.color, borderColor: t.color + '44' }}
+          >
+            {t.icon}
+          </div>
+          <div>
+            <div className="font-display font-bold text-base tracking-wider">{t.sym}</div>
+            <div className="font-mono text-[9px] text-muted-foreground">{t.name}</div>
+          </div>
+        </div>
+        <span className={`font-mono text-[11px] px-2.5 py-[3px] rounded ${up ? 'text-success bg-success-dim' : 'text-destructive bg-destructive/10'}`}>
+          {fmtChg(p.chg)}
+        </span>
+      </div>
+      <div className="font-mono text-lg">{fmtPrice(p.usd)}</div>
+    </div>
+  );
+});
+
 export default function MarketPage() {
-  const { prices } = useWallet();
+  const { prices, pricesLoading } = useWallet();
   const { favorites, toggle, isLoggedIn } = useWatchlist();
   const [query, setQuery] = useState('');
   const [showFavOnly, setShowFavOnly] = useState(false);
@@ -19,7 +63,7 @@ export default function MarketPage() {
   });
 
   return (
-    <div className="relative z-[1] animate-fade-up max-w-[900px] mx-auto px-4 md:px-5 py-6 md:py-8 pb-[60px]">
+    <div className="relative z-[1] animate-fade-up max-w-[900px] mx-auto px-4 md:px-5 py-6 md:py-8 pb-[80px] md:pb-[60px]">
       <div className="font-display font-black text-[2rem] tracking-[2px] mb-1.5">LIVE MARKET</div>
       <div className="font-mono text-[11px] text-muted-foreground tracking-wider mb-6">// REAL-TIME PRICES VIA COINGECKO API</div>
 
@@ -49,49 +93,40 @@ export default function MarketPage() {
         )}
       </div>
 
+      {pricesLoading && (
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3 mb-3">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div key={i} className="bg-card border border-border rounded-xl p-4 animate-pulse">
+              <div className="flex items-center gap-2.5 mb-3">
+                <div className="w-9 h-9 rounded-full bg-muted" />
+                <div className="flex-1">
+                  <div className="w-12 h-4 bg-muted rounded mb-1" />
+                  <div className="w-16 h-2.5 bg-muted/60 rounded" />
+                </div>
+              </div>
+              <div className="w-20 h-5 bg-muted rounded" />
+            </div>
+          ))}
+        </div>
+      )}
+
       <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3">
-        {filtered.length === 0 && (
+        {filtered.length === 0 && !pricesLoading && (
           <div className="col-span-full text-center font-mono text-sm text-muted-foreground py-12">
             {showFavOnly ? 'No favorites yet. Star tokens to add them.' : 'No tokens found.'}
           </div>
         )}
         {filtered.map(t => {
           const p = prices[t.sym] || { usd: 0, chg: 0 };
-          const up = p.chg >= 0;
-          const isFav = favorites.has(t.sym);
           return (
-            <div key={t.sym} className="bg-card border border-border rounded-xl p-4 transition-colors cursor-default hover:border-primary/25 relative group">
-              {isLoggedIn && (
-                <button
-                  onClick={() => toggle(t.sym)}
-                  className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity"
-                  title={isFav ? 'Remove from watchlist' : 'Add to watchlist'}
-                >
-                  <Star
-                    size={16}
-                    className={isFav ? 'fill-primary text-primary' : 'text-muted-foreground hover:text-primary'}
-                  />
-                </button>
-              )}
-              <div className="flex items-center justify-between mb-2.5">
-                <div className="flex items-center gap-2.5">
-                  <div
-                    className="w-9 h-9 rounded-full flex items-center justify-center text-lg border"
-                    style={{ background: t.color + '22', color: t.color, borderColor: t.color + '44' }}
-                  >
-                    {t.icon}
-                  </div>
-                  <div>
-                    <div className="font-display font-bold text-base tracking-wider">{t.sym}</div>
-                    <div className="font-mono text-[9px] text-muted-foreground">{t.name}</div>
-                  </div>
-                </div>
-                <span className={`font-mono text-[11px] px-2.5 py-[3px] rounded ${up ? 'text-success bg-success-dim' : 'text-destructive bg-destructive/10'}`}>
-                  {fmtChg(p.chg)}
-                </span>
-              </div>
-              <div className="font-mono text-lg">{fmtPrice(p.usd)}</div>
-            </div>
+            <TokenCard
+              key={t.sym}
+              t={t}
+              p={p}
+              isFav={favorites.has(t.sym)}
+              isLoggedIn={isLoggedIn}
+              toggle={toggle}
+            />
           );
         })}
       </div>

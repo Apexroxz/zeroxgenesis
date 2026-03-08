@@ -17,7 +17,7 @@ export default function SwapPage() {
   const receiveAmt = (amtNum * rate).toFixed(swapTo.sym === 'USDC' ? 2 : 6);
   const usdFrom = (amtNum * (prices[swapFrom.sym]?.usd || 0)).toFixed(2);
   const usdTo = (parseFloat(receiveAmt) * (prices[swapTo.sym]?.usd || 0)).toFixed(2);
-  const route = ROUTES[Math.floor(Math.random() * ROUTES.length)];
+  const route = useMemo(() => ROUTES[Math.floor(Math.random() * ROUTES.length)], []);
 
   const handleSwap = () => { setSwapFrom(swapTo); setSwapTo(swapFrom); };
 
@@ -34,7 +34,7 @@ export default function SwapPage() {
   };
 
   return (
-    <div className="relative z-[1] animate-fade-up max-w-[480px] mx-auto py-10 px-5 pb-[60px]">
+    <div className="relative z-[1] animate-fade-up max-w-[480px] mx-auto py-10 px-5 pb-[80px] md:pb-[60px]">
       <div className="bg-card border border-border rounded-[18px] overflow-hidden">
         <div className="px-[22px] py-[18px] border-b border-border bg-muted flex items-center gap-2.5">
           <div className="w-[30px] h-[30px] bg-primary-dim border border-primary/25 rounded-lg flex items-center justify-center text-primary">⇄</div>
@@ -65,7 +65,7 @@ export default function SwapPage() {
             <span className="font-mono text-[10px] text-muted-foreground">{route}</span>
           </div>
 
-          <button onClick={executeSwap} className="w-full py-[15px] border-none rounded-xl bg-primary text-primary-foreground font-display font-bold text-base tracking-[2px] cursor-pointer transition-all uppercase hover:bg-primary-light hover:shadow-[0_0_28px_hsl(var(--primary-glow))] hover:-translate-y-px">
+          <button onClick={executeSwap} className="w-full py-[15px] border-none rounded-xl bg-primary text-primary-foreground font-display font-bold text-base tracking-[2px] cursor-pointer transition-all uppercase hover:bg-primary-light hover:shadow-[0_0_28px_hsl(var(--primary-glow))] hover:-translate-y-px active:scale-[0.98]">
             ⇄ SWAP VIA 0x PROTOCOL
           </button>
           <p className="font-mono text-[10px] text-muted-foreground text-center mt-2.5 tracking-wider">

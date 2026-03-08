@@ -1,18 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { useWallet } from '@/lib/wallet-context';
 import { TOKENS, BALANCES, fmtPrice, fmtChg } from '@/lib/tokens';
-import { motion } from 'framer-motion';
-import { ArrowUpRight, ArrowLeftRight, BarChart3, Copy, RefreshCw } from 'lucide-react';
-import PageTransition from '@/components/PageTransition';
-
-const stagger = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.06 } },
-};
-const fadeItem = {
-  hidden: { opacity: 0, y: 10 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.3 } },
-};
+import { memo } from 'react';
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -25,210 +14,192 @@ export default function Dashboard() {
   const miniPriceSyms = ['BTC', 'ETH', 'SOL', 'BNB', 'XRP'];
 
   return (
-    <PageTransition>
-      <div className="relative z-[1] pb-[80px] md:pb-5">
-        {/* Hero Balance */}
-        <div className="px-5 md:px-7 pt-8 md:pt-10 pb-6">
-          <div className="font-mono text-[10px] text-muted-foreground tracking-[3px] uppercase flex items-center gap-2 mb-2">
-            Portfolio Balance
-            {pricesCached && (
-              <span className="text-[9px] text-accent-foreground bg-accent px-1.5 py-0.5 rounded-full">(cached)</span>
-            )}
-          </div>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.4, ease: 'easeOut' }}
-            className="font-display font-black text-[clamp(2.6rem,6vw,4rem)] tracking-tight leading-none"
-          >
-            $<span className="text-primary">{(wallet ? totalBalance : 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
-          </motion.div>
-          {!wallet && (
-            <div className="font-mono text-xs text-muted-foreground mt-2">Connect wallet to view balance</div>
+    <div className="relative z-[1] animate-fade-up pb-[80px] md:pb-5">
+      {/* Hero */}
+      <div className="px-4 md:px-7 pt-8 md:pt-10 pb-5 md:pb-7 flex flex-col gap-1.5">
+        <div className="font-mono text-[11px] text-muted-foreground tracking-[2px] uppercase flex items-center gap-2">
+          // PORTFOLIO BALANCE
+          {pricesCached && (
+            <span className="text-[9px] text-accent-foreground bg-accent px-1.5 py-0.5 rounded">(cached)</span>
           )}
         </div>
-
-        {/* Quick Actions */}
-        <div className="grid grid-cols-4 gap-2.5 px-5 md:px-7 pb-6 md:flex md:gap-3 md:flex-wrap">
-          {[
-            { icon: <ArrowUpRight size={20} />, label: 'Send', action: () => navigate('/send') },
-            { icon: <ArrowLeftRight size={20} />, label: 'Swap', action: () => navigate('/swap') },
-            { icon: <BarChart3 size={20} />, label: 'Market', action: () => navigate('/market') },
-            { icon: <Copy size={20} />, label: 'Receive', action: copyAddr },
-          ].map((a, i) => (
-            <motion.div
-              key={a.label}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.05 + 0.15 }}
-              onClick={a.action}
-              className="glass-card flex flex-col items-center gap-2 px-4 py-4 rounded-2xl cursor-pointer transition-all min-w-[76px] hover:border-primary/40 hover:-translate-y-0.5 active:scale-95"
-            >
-              <span className="text-primary">{a.icon}</span>
-              <span className="font-mono text-[9px] text-muted-foreground tracking-wider uppercase">{a.label}</span>
-            </motion.div>
-          ))}
+        <div className="font-display font-black text-[clamp(2.4rem,5vw,3.8rem)] tracking-tight leading-none">
+          $<span className="text-primary">{(wallet ? totalBalance : 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
         </div>
-
-        {/* Main Grid */}
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          animate="show"
-          className="grid grid-cols-1 md:grid-cols-2 gap-4 px-5 md:px-7 pb-6"
-        >
-          {/* Holdings */}
-          <motion.div variants={fadeItem}>
-            <GlassCard
-              title="Holdings"
-              action={pricesLoading ? undefined : 'Refresh'}
-              actionIcon={<RefreshCw size={10} className={pricesLoading ? 'animate-spin' : ''} />}
-              loadingAction={pricesLoading}
-              onAction={refreshPrices}
-            >
-              {Object.entries(BALANCES).map(([sym, amt]) => {
-                const tk = TOKENS.find(t => t.sym === sym);
-                const p = prices[sym] || { usd: 0, chg: 0 };
-                const val = (amt * p.usd).toFixed(2);
-                const up = p.chg >= 0;
-                return (
-                  <div key={sym} className="flex items-center justify-between py-3 border-b border-border/50 last:border-b-0">
-                    <div className="flex items-center gap-3">
-                      <div
-                        className="w-10 h-10 rounded-full flex items-center justify-center text-base border"
-                        style={{ background: (tk?.color || '#333') + '18', color: tk?.color, borderColor: (tk?.color || '#fff') + '30' }}
-                      >
-                        {tk?.icon}
-                      </div>
-                      <div>
-                        <div className="font-display font-bold text-[15px] tracking-wider">{sym}</div>
-                        <div className="font-mono text-[10px] text-muted-foreground">{tk?.name}</div>
-                      </div>
-                    </div>
-                    <div className="text-right">
-                      <div className="font-mono text-sm font-medium">{amt}</div>
-                      <div className="font-mono text-[10px] text-muted-foreground">${val}</div>
-                      <div className={`font-mono text-[10px] ${up ? 'text-success' : 'text-destructive'}`}>{fmtChg(p.chg)}</div>
-                    </div>
-                  </div>
-                );
-              })}
-            </GlassCard>
-          </motion.div>
-
-          {/* Transactions */}
-          <motion.div variants={fadeItem}>
-            <GlassCard title="Recent Activity" action="Explorer ↗">
-              {txHistory.map((tx, i) => (
-                <div key={i} className="flex items-center justify-between py-3 border-b border-border/50 last:border-b-0">
-                  <div className={`w-9 h-9 rounded-xl flex items-center justify-center text-sm ${
-                    tx.dir === 'out' ? 'bg-destructive/10 text-destructive' : 'bg-success-dim text-success'
-                  }`}>
-                    {tx.dir === 'out' ? '↗' : '↙'}
-                  </div>
-                  <div className="flex-1 mx-3">
-                    <div className="font-mono text-xs">{tx.addr}</div>
-                    <div className="font-mono text-[10px] text-muted-foreground mt-0.5">{tx.time}</div>
-                  </div>
-                  <div className="text-right">
-                    <div className={`font-mono text-xs font-medium ${tx.dir === 'out' ? 'text-destructive' : 'text-success'}`}>{tx.amt}</div>
-                    <a href={`https://etherscan.io/tx/${tx.hash}`} target="_blank" rel="noopener noreferrer" className="font-mono text-[9px] text-primary hover:underline block no-underline mt-0.5">
-                      {tx.hash} ↗
-                    </a>
-                  </div>
-                </div>
-              ))}
-            </GlassCard>
-          </motion.div>
-
-          {/* Live Prices */}
-          <motion.div variants={fadeItem}>
-            <GlassCard title="Trending" action="See All →" onAction={() => navigate('/market')}>
-              {miniPriceSyms.map(sym => {
-                const tk = TOKENS.find(t => t.sym === sym);
-                const p = prices[sym] || { usd: 0, chg: 0 };
-                const up = p.chg >= 0;
-                return (
-                  <div key={sym} className="flex items-center justify-between py-2.5 border-b border-border/50 last:border-b-0">
-                    <div className="flex items-center gap-2.5">
-                      <div
-                        className="w-8 h-8 rounded-full flex items-center justify-center text-sm border"
-                        style={{ background: (tk?.color || '#333') + '18', color: tk?.color, borderColor: (tk?.color || '#fff') + '30' }}
-                      >
-                        {tk?.icon}
-                      </div>
-                      <div>
-                        <div className="font-display font-bold text-sm tracking-wider">{sym}</div>
-                        <div className="font-mono text-[9px] text-muted-foreground">{tk?.name}</div>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2.5">
-                      <span className="font-mono text-xs">{fmtPrice(p.usd)}</span>
-                      <span className={`font-mono text-[10px] px-2 py-0.5 rounded-full ${up ? 'text-success bg-success-dim' : 'text-destructive bg-destructive/10'}`}>
-                        {fmtChg(p.chg)}
-                      </span>
-                    </div>
-                  </div>
-                );
-              })}
-            </GlassCard>
-          </motion.div>
-
-          {/* Security */}
-          <motion.div variants={fadeItem}>
-            <GlassCard title="Security" badge="● Active">
-              {[
-                { icon: '🔐', title: 'Non-Custodial', sub: 'You hold your keys' },
-                { icon: '🛡️', title: 'Encrypted', sub: 'TLS 1.3 + wallet signing' },
-                { icon: '⛓️', title: 'On-chain', sub: 'Every tx is immutable' },
-              ].map(s => (
-                <div key={s.title} className="flex items-center justify-between py-2.5">
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl flex items-center justify-center bg-success-dim text-success border border-success/15">
-                      {s.icon}
-                    </div>
-                    <div>
-                      <div className="font-display font-bold text-[13px] tracking-wider">{s.title}</div>
-                      <div className="font-mono text-[10px] text-muted-foreground">{s.sub}</div>
-                    </div>
-                  </div>
-                  <span className="text-success font-mono text-xs">✓</span>
-                </div>
-              ))}
-            </GlassCard>
-          </motion.div>
-        </motion.div>
+        {!wallet && (
+          <div className="font-mono text-xs flex items-center gap-2 mt-1">
+            <span className="text-success">Connect wallet to view balance</span>
+          </div>
+        )}
       </div>
-    </PageTransition>
+
+      {/* Actions */}
+      <div className="grid grid-cols-4 gap-2 px-4 md:px-7 pb-5 md:pb-7 md:flex md:gap-2.5 md:flex-wrap">
+        {[
+          { icon: '↗', label: 'Send', action: () => navigate('/send') },
+          { icon: '⇄', label: 'Swap', action: () => navigate('/swap') },
+          { icon: '◎', label: 'Market', action: () => navigate('/market') },
+          { icon: '⎘', label: 'Receive', action: copyAddr },
+        ].map(a => (
+          <div
+            key={a.label}
+            onClick={a.action}
+            className="flex flex-col items-center gap-1.5 px-6 py-4 bg-card border border-border rounded-xl cursor-pointer transition-all min-w-[80px] hover:border-primary hover:bg-primary-dim hover:-translate-y-0.5 active:scale-95"
+          >
+            <span className="text-[1.4rem]">{a.icon}</span>
+            <span className="font-mono text-[10px] text-muted-foreground tracking-wider uppercase">{a.label}</span>
+          </div>
+        ))}
+      </div>
+
+      {/* Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 px-4 md:px-7 pb-5 md:pb-7">
+        {/* Holdings */}
+        <Card
+          title="Holdings"
+          action={pricesLoading ? undefined : '↻ Refresh'}
+          loadingAction={pricesLoading}
+          onAction={refreshPrices}
+        >
+          {Object.entries(BALANCES).map(([sym, amt]) => {
+            const tk = TOKENS.find(t => t.sym === sym);
+            const p = prices[sym] || { usd: 0, chg: 0 };
+            const val = (amt * p.usd).toFixed(2);
+            const up = p.chg >= 0;
+            return (
+              <div key={sym} className="flex items-center justify-between py-2.5 border-b border-border last:border-b-0">
+                <div className="flex items-center gap-2.5">
+                  <div
+                    className="w-[34px] h-[34px] rounded-full flex items-center justify-center text-base border"
+                    style={{ background: (tk?.color || '#333') + '22', color: tk?.color, borderColor: (tk?.color || '#fff') + '33' }}
+                  >
+                    {tk?.icon}
+                  </div>
+                  <div>
+                    <div className="font-display font-bold text-[15px] tracking-wider">{sym}</div>
+                    <div className="font-mono text-[10px] text-muted-foreground">{tk?.name}</div>
+                  </div>
+                </div>
+                <div className="text-right">
+                  <div className="font-mono text-[13px]">{amt}</div>
+                  <div className="font-mono text-[10px] text-muted-foreground">${val}</div>
+                  <div className={`font-mono text-[10px] ${up ? 'text-success' : 'text-destructive'}`}>{fmtChg(p.chg)}</div>
+                </div>
+              </div>
+            );
+          })}
+        </Card>
+
+        {/* Transactions */}
+        <Card title="Transactions" action="View on Explorer ↗">
+          {txHistory.map((tx, i) => (
+            <div key={i} className="flex items-center justify-between py-2.5 border-b border-border last:border-b-0">
+              <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-sm border ${
+                tx.dir === 'out' ? 'bg-destructive/10 border-destructive/20' : 'bg-success-dim border-success/20'
+              }`}>
+                {tx.dir === 'out' ? '↗' : '↙'}
+              </div>
+              <div className="flex-1 mx-2.5">
+                <div className="font-mono text-[11px]">{tx.addr}</div>
+                <div className="font-mono text-[10px] text-faint mt-0.5">{tx.time}</div>
+              </div>
+              <div className="text-right">
+                <div className={`font-mono text-xs ${tx.dir === 'out' ? 'text-destructive' : 'text-success'}`}>{tx.amt}</div>
+                <a href={`https://etherscan.io/tx/${tx.hash}`} target="_blank" rel="noopener noreferrer" className="font-mono text-[9px] text-primary hover:underline mt-0.5 block no-underline">
+                  {tx.hash} ↗
+                </a>
+              </div>
+            </div>
+          ))}
+        </Card>
+
+        {/* Live Prices */}
+        <Card title="Live Prices" action="Full Market →" onAction={() => navigate('/market')}>
+          {miniPriceSyms.map(sym => {
+            const tk = TOKENS.find(t => t.sym === sym);
+            const p = prices[sym] || { usd: 0, chg: 0 };
+            const up = p.chg >= 0;
+            return (
+              <div key={sym} className="flex items-center justify-between py-2 border-b border-border last:border-b-0">
+                <div className="flex items-center gap-2">
+                  <span className="text-base">{tk?.icon}</span>
+                  <div>
+                    <div className="font-display font-bold text-sm tracking-wider">{sym}</div>
+                    <div className="font-mono text-[9px] text-muted-foreground">{tk?.name}</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="font-mono text-xs">{fmtPrice(p.usd)}</span>
+                  <span className={`font-mono text-[11px] px-2 py-0.5 rounded ${up ? 'text-success bg-success-dim' : 'text-destructive bg-destructive/10'}`}>
+                    {fmtChg(p.chg)}
+                  </span>
+                </div>
+              </div>
+            );
+          })}
+        </Card>
+
+        {/* Security */}
+        <Card title="Security" badge="● SECURE">
+          {[
+            { icon: '🔐', title: 'Non-Custodial', sub: 'You hold your keys' },
+            { icon: '🛡️', title: 'End-to-End Encrypted', sub: 'TLS 1.3 + wallet signing' },
+            { icon: '⛓️', title: 'On-chain Verification', sub: 'Every tx is immutable' },
+          ].map(s => (
+            <div key={s.title} className="flex items-center justify-between py-2 last:border-b-0">
+              <div className="flex items-center gap-2.5">
+                <div className="w-[34px] h-[34px] rounded-full flex items-center justify-center bg-success-dim text-success border border-success/20">
+                  {s.icon}
+                </div>
+                <div>
+                  <div className="font-display font-bold text-[13px] tracking-wider">{s.title}</div>
+                  <div className="font-mono text-[10px] text-muted-foreground">{s.sub}</div>
+                </div>
+              </div>
+              <span className="text-success font-mono text-[11px]">✓</span>
+            </div>
+          ))}
+        </Card>
+      </div>
+
+      {/* Security Strip */}
+      <div className="flex items-center justify-center gap-3 md:gap-5 px-4 md:px-7 py-4 mb-2 border-t border-border bg-muted flex-wrap">
+        {['🔒 NON-CUSTODIAL', '⛓️ ON-CHAIN', '🌐 CENSORSHIP-RESISTANT', '🔐 ENCRYPTED', '⚡ PERMISSIONLESS'].map(s => (
+          <div key={s} className="flex items-center gap-1.5 font-mono text-[9px] text-faint tracking-wider">{s}</div>
+        ))}
+      </div>
+    </div>
   );
 }
 
-function GlassCard({ title, action, actionIcon, badge, onAction, loadingAction, children }: {
+const Card = memo(function Card({ title, action, badge, onAction, loadingAction, children }: {
   title: string;
   action?: string;
-  actionIcon?: React.ReactNode;
   badge?: string;
   onAction?: () => void;
   loadingAction?: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <div className="glass-card rounded-2xl overflow-hidden">
-      <div className="flex items-center justify-between px-5 py-3.5 border-b border-border/50">
-        <span className="font-mono text-[10px] tracking-[2px] text-muted-foreground uppercase">{title}</span>
+    <div className="bg-card border border-border rounded-[14px] overflow-hidden">
+      <div className="flex items-center justify-between px-[18px] py-3.5 border-b border-border bg-muted">
+        <span className="font-mono text-[11px] tracking-[2px] text-muted-foreground uppercase">{title}</span>
         {loadingAction ? (
           <span className="font-mono text-[10px] text-primary tracking-wider flex items-center gap-1.5">
-            {actionIcon}
+            <svg className="animate-spin w-3 h-3" viewBox="0 0 24 24" fill="none">
+              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" />
+              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+            </svg>
             Loading…
           </span>
         ) : action ? (
-          <span className="font-mono text-[10px] text-primary cursor-pointer tracking-wider hover:underline flex items-center gap-1" onClick={onAction}>
-            {actionIcon}{action}
+          <span className="font-mono text-[10px] text-primary cursor-pointer tracking-wider hover:underline" onClick={onAction}>
+            {action}
           </span>
         ) : null}
         {badge && <span className="font-mono text-[10px] text-success">{badge}</span>}
       </div>
-      <div className="px-5 py-4">{children}</div>
+      <div className="px-[18px] py-4">{children}</div>
     </div>
   );
-}
+});
