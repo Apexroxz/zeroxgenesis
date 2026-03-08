@@ -95,9 +95,15 @@ export default function Navbar() {
           <>
             <Link
               to="/profile"
-              className="font-mono text-[10px] tracking-wider px-3 py-2 rounded-md bg-muted border border-border text-muted-foreground hover:text-foreground hover:bg-card transition-all no-underline"
+              className="flex items-center gap-2 font-mono text-[10px] tracking-wider px-3 py-1.5 rounded-md bg-muted border border-border text-muted-foreground hover:text-foreground hover:bg-card transition-all no-underline"
             >
-              Profile
+              <Avatar className="w-6 h-6">
+                {profile?.avatar_url && <AvatarImage src={profile.avatar_url} alt="Avatar" />}
+                <AvatarFallback className="text-[9px] bg-primary/20 text-primary">
+                  {(profile?.display_name || user.email || '?')[0].toUpperCase()}
+                </AvatarFallback>
+              </Avatar>
+              <span className="max-w-[100px] truncate">{profile?.display_name || 'Profile'}</span>
             </Link>
             <button
               onClick={signOut}
