@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useState, useCallback, useEffect, useRef } from 'react';
 import { TOKENS, FALLBACK_PRICES, type PriceInfo, type Token } from './tokens';
 import { supabase } from '@/integrations/supabase/client';
+import { useAuth } from '@/hooks/use-auth';
 
 interface TxRecord {
   dir: 'in' | 'out';
@@ -33,6 +34,7 @@ export function useWallet() {
 }
 
 export function WalletProvider({ children }: { children: React.ReactNode }) {
+  const { user } = useAuth();
   const [wallet, setWallet] = useState<string | null>(null);
   const [prices, setPrices] = useState<Record<string, PriceInfo>>(FALLBACK_PRICES);
   const [pricesCached, setPricesCached] = useState(true);
@@ -81,10 +83,11 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
+    if (!user) return;
     loadPrices();
     const interval = setInterval(loadPrices, 30000);
     return () => clearInterval(interval);
-  }, [loadPrices]);
+  }, [loadPrices, user]);
 
   const connectWallet = useCallback(() => {
     if (wallet) return;
