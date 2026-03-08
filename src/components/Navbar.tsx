@@ -191,9 +191,15 @@ export default function Navbar() {
               <Link
                 to="/profile"
                 onClick={() => setOpen(false)}
-                className="w-full font-mono text-[11px] tracking-wider px-4 py-3 rounded-md bg-muted border border-border text-muted-foreground hover:text-foreground transition-all no-underline text-center"
+                className="w-full flex items-center gap-2.5 font-mono text-[11px] tracking-wider px-4 py-3 rounded-md bg-muted border border-border text-muted-foreground hover:text-foreground transition-all no-underline"
               >
-                PROFILE
+                <Avatar className="w-6 h-6">
+                  {profile?.avatar_url && <AvatarImage src={profile.avatar_url} alt="Avatar" />}
+                  <AvatarFallback className="text-[9px] bg-primary/20 text-primary">
+                    {(profile?.display_name || user.email || '?')[0].toUpperCase()}
+                  </AvatarFallback>
+                </Avatar>
+                <span className="truncate">{profile?.display_name || 'PROFILE'}</span>
               </Link>
               <button
                 onClick={() => { signOut(); setOpen(false); }}
