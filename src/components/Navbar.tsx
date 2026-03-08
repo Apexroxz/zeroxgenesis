@@ -24,36 +24,38 @@ export default function Navbar() {
 
   const shortWallet = wallet ? wallet.slice(0, 6) + '...' + wallet.slice(-4) : null;
 
-  // Hide navbar on auth page
   if (location.pathname === '/auth') return null;
 
   return (
-    <nav className="sticky top-0 z-[200] flex items-center justify-between px-4 md:px-7 h-[56px] md:h-[60px] bg-background/92 backdrop-blur-[24px] border-b border-border">
-      <Link to="/" className="flex items-center gap-2.5 no-underline">
-        <svg className="w-5 h-[34px] shrink-0" viewBox="0 0 120 200" fill="none">
-          <path d="M60 5 L85 130 L60 115 L35 130 Z" fill="hsl(12, 82%, 51%)" />
-          <path d="M60 115 L60 195" stroke="hsl(12, 82%, 51%)" strokeWidth="4" strokeLinecap="round" />
-          <path d="M60 130 L20 148 L60 138 Z" fill="hsl(12, 82%, 51%, 0.5)" />
-          <path d="M60 130 L100 148 L60 138 Z" fill="hsl(12, 82%, 51%, 0.5)" />
-        </svg>
+    <nav className="sticky top-0 z-[200] flex items-center justify-between px-4 md:px-7 h-[56px] md:h-[60px] bg-background/95 backdrop-blur-xl border-b border-border/60">
+      {/* Logo */}
+      <Link to="/" className="flex items-center gap-2.5 no-underline group">
+        <div className="w-8 h-8 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center group-hover:bg-primary/15 transition-colors">
+          <svg className="w-4 h-4 text-primary" viewBox="0 0 120 200" fill="none">
+            <path d="M60 5 L85 130 L60 115 L35 130 Z" fill="currentColor" />
+            <path d="M60 115 L60 195" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
+            <path d="M60 130 L20 148 L60 138 Z" fill="currentColor" opacity="0.5" />
+            <path d="M60 130 L100 148 L60 138 Z" fill="currentColor" opacity="0.5" />
+          </svg>
+        </div>
         <div className="flex flex-col leading-none">
-          <span className="font-mono text-[9px] text-primary tracking-[4px]">0x</span>
-          <span className="font-display font-bold text-lg tracking-[4px] text-foreground">GENESIS</span>
+          <span className="font-mono text-[9px] text-primary tracking-[4px] font-medium">0x</span>
+          <span className="font-display font-bold text-base tracking-[3px] text-foreground">GENESIS</span>
         </div>
       </Link>
 
       {/* Desktop nav */}
-      <div className="hidden md:flex gap-1">
+      <div className="hidden md:flex gap-0.5 bg-muted/50 rounded-lg p-1 border border-border/40">
         {NAV_ITEMS.map(item => {
           const isActive = location.pathname === item.path;
           return (
             <Link
               key={item.path}
               to={item.path}
-              className={`font-mono text-[11px] tracking-wider px-4 py-[7px] rounded-md uppercase transition-all no-underline ${
+              className={`text-[11px] font-medium tracking-wide px-3.5 py-[6px] rounded-md uppercase transition-all no-underline ${
                 isActive
-                  ? 'text-primary bg-primary-dim border border-solid border-primary/25'
-                  : 'text-muted-foreground hover:text-foreground hover:bg-muted border border-transparent'
+                  ? 'text-primary bg-primary/10 shadow-sm'
+                  : 'text-muted-foreground hover:text-foreground hover:bg-background/60'
               }`}
             >
               {item.label}
@@ -63,10 +65,10 @@ export default function Navbar() {
       </div>
 
       {/* Desktop wallet + auth */}
-      <div className="hidden md:flex items-center gap-2.5">
+      <div className="hidden md:flex items-center gap-2">
         <button
           onClick={toggleTheme}
-          className="w-8 h-8 flex items-center justify-center rounded-md bg-muted border border-border text-muted-foreground hover:text-foreground hover:bg-card transition-all cursor-pointer"
+          className="w-8 h-8 flex items-center justify-center rounded-lg bg-muted/60 border border-border/40 text-muted-foreground hover:text-primary hover:bg-primary/10 hover:border-primary/20 transition-all cursor-pointer"
           aria-label="Toggle theme"
         >
           {theme === 'dark' ? (
@@ -79,29 +81,32 @@ export default function Navbar() {
             </svg>
           )}
         </button>
-        <div className="font-mono text-[10px] flex items-center gap-1.5 px-3 py-[5px] rounded bg-muted border border-border text-muted-foreground">
-          <span className={`w-1.5 h-1.5 rounded-full transition-colors ${wallet ? 'bg-success animate-pulse-dot' : 'bg-faint'}`} />
+
+        <div className="text-[10px] font-medium flex items-center gap-1.5 px-3 py-[6px] rounded-lg bg-muted/60 border border-border/40 text-muted-foreground">
+          <span className={`w-1.5 h-1.5 rounded-full transition-colors ${wallet ? 'bg-primary animate-pulse-dot' : 'bg-faint'}`} />
           <span>{wallet ? 'Ethereum' : 'Not connected'}</span>
         </div>
+
         <button
           onClick={wallet ? copyAddr : connectWallet}
-          className={`font-mono text-[11px] tracking-wider px-[18px] py-2 rounded-md border-none cursor-pointer transition-all ${
+          className={`text-[11px] font-semibold tracking-wide px-4 py-2 rounded-lg border-none cursor-pointer transition-all ${
             wallet
-              ? 'bg-muted text-success border border-solid border-success/30'
-              : 'bg-primary text-primary-foreground hover:bg-primary-light hover:shadow-[0_0_20px_hsl(var(--primary-glow))]'
+              ? 'bg-primary/10 text-primary border border-solid border-primary/20'
+              : 'bg-primary text-primary-foreground hover:bg-primary-light shadow-[0_0_16px_hsl(var(--primary-glow))] hover:shadow-[0_0_24px_hsl(var(--primary-glow))]'
           }`}
         >
           {shortWallet || 'Connect Wallet'}
         </button>
+
         {user && (
           <>
             <Link
               to="/profile"
-              className="flex items-center gap-2 font-mono text-[10px] tracking-wider px-3 py-1.5 rounded-md bg-muted border border-border text-muted-foreground hover:text-foreground hover:bg-card transition-all no-underline"
+              className="flex items-center gap-2 text-[10px] font-medium tracking-wide px-3 py-1.5 rounded-lg bg-muted/60 border border-border/40 text-muted-foreground hover:text-foreground hover:bg-primary/5 hover:border-primary/20 transition-all no-underline"
             >
               <Avatar className="w-6 h-6">
                 {profile?.avatar_url && <AvatarImage src={profile.avatar_url} alt="Avatar" />}
-                <AvatarFallback className="text-[9px] bg-primary/20 text-primary">
+                <AvatarFallback className="text-[9px] bg-primary/15 text-primary font-semibold">
                   {(profile?.display_name || user.email || '?')[0].toUpperCase()}
                 </AvatarFallback>
               </Avatar>
@@ -109,7 +114,7 @@ export default function Navbar() {
             </Link>
             <button
               onClick={signOut}
-              className="font-mono text-[10px] tracking-wider px-3 py-2 rounded-md bg-muted border border-border text-muted-foreground hover:text-foreground hover:bg-card transition-all cursor-pointer"
+              className="text-[10px] font-medium tracking-wide px-3 py-2 rounded-lg bg-muted/60 border border-border/40 text-muted-foreground hover:text-destructive hover:bg-destructive/10 hover:border-destructive/20 transition-all cursor-pointer"
             >
               Sign Out
             </button>
@@ -126,21 +131,21 @@ export default function Navbar() {
             <span className="block w-5 h-[2px] bg-foreground rounded" />
           </button>
         </SheetTrigger>
-        <SheetContent side="right" className="bg-background border-border w-[280px] pt-10">
+        <SheetContent side="right" className="bg-background border-border/60 w-[280px] pt-10">
           <SheetTitle className="sr-only">Navigation Menu</SheetTitle>
-          
+
           {/* Wallet status */}
           <div className="mb-6 px-2">
-            <div className="font-mono text-[10px] flex items-center gap-1.5 px-3 py-[5px] rounded bg-muted border border-border text-muted-foreground mb-3">
-              <span className={`w-1.5 h-1.5 rounded-full transition-colors ${wallet ? 'bg-success animate-pulse-dot' : 'bg-faint'}`} />
+            <div className="text-[10px] font-medium flex items-center gap-1.5 px-3 py-[6px] rounded-lg bg-muted/60 border border-border/40 text-muted-foreground mb-3">
+              <span className={`w-1.5 h-1.5 rounded-full transition-colors ${wallet ? 'bg-primary animate-pulse-dot' : 'bg-faint'}`} />
               <span>{wallet ? 'Ethereum' : 'Not connected'}</span>
             </div>
             <button
               onClick={() => { wallet ? copyAddr() : connectWallet(); setOpen(false); }}
-              className={`w-full font-mono text-[11px] tracking-wider px-[18px] py-2.5 rounded-md border-none cursor-pointer transition-all ${
+              className={`w-full text-[11px] font-semibold tracking-wide px-4 py-2.5 rounded-lg border-none cursor-pointer transition-all ${
                 wallet
-                  ? 'bg-muted text-success border border-solid border-success/30'
-                  : 'bg-primary text-primary-foreground hover:bg-primary-light'
+                  ? 'bg-primary/10 text-primary border border-solid border-primary/20'
+                  : 'bg-primary text-primary-foreground hover:bg-primary-light shadow-[0_0_16px_hsl(var(--primary-glow))]'
               }`}
             >
               {shortWallet || 'Connect Wallet'}
@@ -151,7 +156,7 @@ export default function Navbar() {
           <div className="px-2 mb-4">
             <button
               onClick={toggleTheme}
-              className="w-full flex items-center gap-2.5 font-mono text-[11px] tracking-wider px-4 py-3 rounded-md bg-muted border border-border text-muted-foreground hover:text-foreground transition-all cursor-pointer"
+              className="w-full flex items-center gap-2.5 text-[11px] font-medium tracking-wide px-4 py-3 rounded-lg bg-muted/60 border border-border/40 text-muted-foreground hover:text-primary hover:bg-primary/10 hover:border-primary/20 transition-all cursor-pointer"
             >
               {theme === 'dark' ? (
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -167,7 +172,7 @@ export default function Navbar() {
           </div>
 
           {/* Nav links */}
-          <div className="flex flex-col gap-1 px-2">
+          <div className="flex flex-col gap-0.5 px-2">
             {NAV_ITEMS.map(item => {
               const isActive = location.pathname === item.path;
               return (
@@ -175,10 +180,10 @@ export default function Navbar() {
                   key={item.path}
                   to={item.path}
                   onClick={() => setOpen(false)}
-                  className={`font-mono text-[12px] tracking-wider px-4 py-3 rounded-md uppercase transition-all no-underline ${
+                  className={`text-[12px] font-medium tracking-wide px-4 py-3 rounded-lg uppercase transition-all no-underline ${
                     isActive
-                      ? 'text-primary bg-primary-dim border border-solid border-primary/25'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-muted border border-transparent'
+                      ? 'text-primary bg-primary/10 border border-solid border-primary/20'
+                      : 'text-muted-foreground hover:text-foreground hover:bg-muted/60 border border-transparent'
                   }`}
                 >
                   {item.label}
@@ -193,11 +198,11 @@ export default function Navbar() {
               <Link
                 to="/profile"
                 onClick={() => setOpen(false)}
-                className="w-full flex items-center gap-2.5 font-mono text-[11px] tracking-wider px-4 py-3 rounded-md bg-muted border border-border text-muted-foreground hover:text-foreground transition-all no-underline"
+                className="w-full flex items-center gap-2.5 text-[11px] font-medium tracking-wide px-4 py-3 rounded-lg bg-muted/60 border border-border/40 text-muted-foreground hover:text-foreground hover:bg-primary/5 transition-all no-underline"
               >
                 <Avatar className="w-6 h-6">
                   {profile?.avatar_url && <AvatarImage src={profile.avatar_url} alt="Avatar" />}
-                  <AvatarFallback className="text-[9px] bg-primary/20 text-primary">
+                  <AvatarFallback className="text-[9px] bg-primary/15 text-primary font-semibold">
                     {(profile?.display_name || user.email || '?')[0].toUpperCase()}
                   </AvatarFallback>
                 </Avatar>
@@ -205,7 +210,7 @@ export default function Navbar() {
               </Link>
               <button
                 onClick={() => { signOut(); setOpen(false); }}
-                className="w-full font-mono text-[11px] tracking-wider px-4 py-3 rounded-md bg-muted border border-border text-muted-foreground hover:text-destructive transition-all cursor-pointer"
+                className="w-full text-[11px] font-medium tracking-wide px-4 py-3 rounded-lg bg-muted/60 border border-border/40 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-all cursor-pointer"
               >
                 SIGN OUT
               </button>
