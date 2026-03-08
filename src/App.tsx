@@ -11,6 +11,7 @@ import SendPage from "@/pages/SendPage";
 import SwapPage from "@/pages/SwapPage";
 import MarketPage from "@/pages/MarketPage";
 import NotFound from "./pages/NotFound";
+import Footer from "@/components/Footer";
 
 const queryClient = new QueryClient();
 
@@ -30,6 +31,7 @@ const App = () => (
             <Route path="/market" element={<MarketPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          <Footer />
         </WalletProvider>
       </BrowserRouter>
     </TooltipProvider>
