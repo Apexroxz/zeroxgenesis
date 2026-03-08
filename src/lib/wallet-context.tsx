@@ -47,8 +47,10 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
 
   const loadPrices = useCallback(async () => {
     const ids = TOKENS.map(t => t.id).join(',');
+    const projectId = import.meta.env.VITE_SUPABASE_PROJECT_ID || 'atzleqoecbmsouwjagkq';
+    const edgeUrl = `https://${projectId}.supabase.co/functions/v1/coingecko-prices?ids=${encodeURIComponent(ids)}`;
     try {
-      const res = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids}&vs_currencies=usd&include_24hr_change=true`);
+      const res = await fetch(edgeUrl);
       const data = await res.json();
       const newPrices: Record<string, PriceInfo> = { ...FALLBACK_PRICES };
       TOKENS.forEach(t => {
