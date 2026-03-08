@@ -4,6 +4,7 @@ import { useWallet } from '@/lib/wallet-context';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/hooks/use-auth';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 
 const NAV_ITEMS = [
   { label: 'Dashboard', path: '/' },
