@@ -109,7 +109,7 @@ export default function MarketPage() {
       <div className="font-display font-black text-[2rem] tracking-[2px] mb-1.5">LIVE MARKET</div>
       <div className="font-mono text-[11px] text-muted-foreground tracking-wider mb-6">// REAL-TIME PRICES VIA COINGECKO API</div>
 
-      <div className="flex gap-3 mb-5">
+      <div className="flex gap-3 mb-3">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
           <input
@@ -133,6 +133,28 @@ export default function MarketPage() {
             WATCHLIST
           </button>
         )}
+      </div>
+
+      {/* Sort options */}
+      <div className="flex items-center gap-2 mb-5">
+        <ArrowUpDown size={13} className="text-muted-foreground" />
+        <span className="font-mono text-[10px] text-muted-foreground tracking-wider mr-1">SORT:</span>
+        {SORT_OPTIONS.map(opt => {
+          const active = sortKey === opt.key;
+          return (
+            <button
+              key={opt.key}
+              onClick={() => handleSort(opt.key)}
+              className={`font-mono text-[10px] tracking-wider px-2.5 py-1 rounded-lg border transition-colors ${
+                active
+                  ? 'bg-primary/15 border-primary/40 text-primary'
+                  : 'bg-card border-border text-muted-foreground hover:border-primary/25'
+              }`}
+            >
+              {opt.label} {active && (sortDir === 'asc' ? '↑' : '↓')}
+            </button>
+          );
+        })}
       </div>
 
       {pricesLoading && (
