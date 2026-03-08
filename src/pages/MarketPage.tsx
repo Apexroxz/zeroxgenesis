@@ -63,18 +63,43 @@ export default function MarketPage() {
   const [query, setQuery] = useState('');
   const [showFavOnly, setShowFavOnly] = useState(false);
 
-  // Debounced-style filtering with useMemo
+  const [sortKey, setSortKey] = useState<SortKey>('name');
+  const [sortDir, setSortDir] = useState<SortDir>('asc');
+
+  const handleSort = useCallback((key: SortKey) => {
+    setSortKey(prev => {
+      if (prev === key) {
+        setSortDir(d => d === 'asc' ? 'desc' : 'asc');
+        return key;
+      }
+      setSortDir(key === 'price' || key === 'change' ? 'desc' : 'asc');
+      return key;
+    });
+  }, []);
+
   const lowerQuery = query.toLowerCase();
-  const filtered = useMemo(() => 
-    TOKENS.filter(t => {
+  const filtered = useMemo(() => {
+    const list = TOKENS.filter(t => {
       const matchesSearch =
         t.sym.toLowerCase().includes(lowerQuery) ||
         t.name.toLowerCase().includes(lowerQuery);
       const matchesFav = !showFavOnly || favorites.has(t.sym);
       return matchesSearch && matchesFav;
-    }),
-    [lowerQuery, showFavOnly, favorites]
-  );
+    });
+
+    return list.sort((a, b) => {
+      let cmp = 0;
+      const pa = prices[a.sym] || { usd: 0, chg: 0 };
+      const pb = prices[b.sym] || { usd: 0, chg: 0 };
+
+      switch (sortKey) {
+        case 'name': cmp = a.sym.localeCompare(b.sym); break;
+        case 'price': cmp = pa.usd - pb.usd; break;
+        case 'change': cmp = pa.chg - pb.chg; break;
+      }
+      return sortDir === 'asc' ? cmp : -cmp;
+    });
+  }, [lowerQuery, showFavOnly, favorites, prices, sortKey, sortDir]);
 
   // Stable toggle callbacks per token
   const handleToggle = useCallback((sym: string) => toggle(sym), [toggle]);
