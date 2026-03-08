@@ -38,7 +38,7 @@ export default function SendPage() {
   };
 
   return (
-    <div className="relative z-[1] animate-fade-up max-w-[480px] mx-auto py-10 px-5 pb-[60px]">
+    <div className="relative z-[1] animate-fade-up max-w-[480px] mx-auto py-10 px-5 pb-[80px] md:pb-[60px]">
       <div className="bg-card border border-border rounded-[18px] overflow-hidden">
         <div className="px-[22px] py-[18px] border-b border-border bg-muted flex items-center gap-2.5">
           <div className="w-[30px] h-[30px] bg-primary-dim border border-primary/25 rounded-lg flex items-center justify-center text-primary">↗</div>
@@ -63,7 +63,6 @@ export default function SendPage() {
             ))}
           </div>
 
-          {/* Amount From */}
           <AmountBlock
             label="You Send"
             amount={amount}
@@ -73,7 +72,6 @@ export default function SendPage() {
             usd={`≈ $${usdVal}`}
           />
 
-          {/* Swap circle */}
           <div className="text-center my-0.5">
             <button
               onClick={handleSwap}
@@ -83,7 +81,6 @@ export default function SendPage() {
             </button>
           </div>
 
-          {/* Amount To */}
           <AmountBlock
             label="They Receive"
             amount={receiveAmt}
@@ -92,7 +89,6 @@ export default function SendPage() {
             onTokenClick={() => setModalCtx('to')}
           />
 
-          {/* Rate info */}
           <div className="flex justify-between items-center py-2.5 border-b border-border mt-3">
             <span className="font-mono text-[10px]">Rate</span>
             <span className="font-mono text-[10px] text-primary">1 {sendFrom.sym} = {rate.toFixed(4)} {sendTo.sym}</span>
@@ -102,7 +98,6 @@ export default function SendPage() {
             <span className="font-mono text-[10px] text-muted-foreground">{sendFrom.sym === 'ETH' ? '~$1.20 (0.00035 ETH)' : '~$0.01 (Polygon)'}</span>
           </div>
 
-          {/* Recipient */}
           <input
             value={recipient}
             onChange={e => setRecipient(e.target.value)}
@@ -110,7 +105,7 @@ export default function SendPage() {
             placeholder="Recipient address (0x...) or ENS (.eth)"
           />
 
-          <button onClick={handleSend} className="w-full py-[15px] border-none rounded-xl bg-primary text-primary-foreground font-display font-bold text-base tracking-[2px] cursor-pointer transition-all uppercase hover:bg-primary-light hover:shadow-[0_0_28px_hsl(var(--primary-glow))] hover:-translate-y-px disabled:opacity-30 disabled:cursor-not-allowed">
+          <button onClick={handleSend} className="w-full py-[15px] border-none rounded-xl bg-primary text-primary-foreground font-display font-bold text-base tracking-[2px] cursor-pointer transition-all uppercase hover:bg-primary-light hover:shadow-[0_0_28px_hsl(var(--primary-glow))] hover:-translate-y-px active:scale-[0.98] disabled:opacity-30 disabled:cursor-not-allowed">
             ⚡ SEND TRANSACTION
           </button>
         </div>
