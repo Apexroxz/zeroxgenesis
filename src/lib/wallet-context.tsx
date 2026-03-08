@@ -13,12 +13,15 @@ interface TxRecord {
 interface WalletContextType {
   wallet: string | null;
   prices: Record<string, PriceInfo>;
+  pricesCached: boolean;
+  pricesLoading: boolean;
   txHistory: TxRecord[];
   connectWallet: () => void;
   copyAddr: () => void;
   addTx: (tx: TxRecord) => void;
   showNotif: (msg: string) => void;
   notification: string | null;
+  refreshPrices: () => Promise<void>;
 }
 
 const WalletContext = createContext<WalletContextType | null>(null);
@@ -32,6 +35,8 @@ export function useWallet() {
 export function WalletProvider({ children }: { children: React.ReactNode }) {
   const [wallet, setWallet] = useState<string | null>(null);
   const [prices, setPrices] = useState<Record<string, PriceInfo>>(FALLBACK_PRICES);
+  const [pricesCached, setPricesCached] = useState(true);
+  const [pricesLoading, setPricesLoading] = useState(false);
   const [notification, setNotification] = useState<string | null>(null);
   const notifTimer = useRef<ReturnType<typeof setTimeout>>();
   const [txHistory, setTxHistory] = useState<TxRecord[]>([
@@ -48,11 +53,17 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
 
   const loadPrices = useCallback(async () => {
     const ids = TOKENS.map(t => t.id).join(',');
+    setPricesLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke('coingecko-prices', {
         body: { ids },
       });
       if (error || !data) throw new Error('Edge function error');
+
+      // Check if CoinGecko returned actual data (not empty object from rate limit)
+      const hasData = TOKENS.some(t => data[t.id]?.usd != null);
+      if (!hasData) throw new Error('Empty response');
+
       const newPrices: Record<string, PriceInfo> = { ...FALLBACK_PRICES };
       TOKENS.forEach(t => {
         if (data[t.id] && data[t.id].usd != null) {
@@ -60,8 +71,12 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
         }
       });
       setPrices(newPrices);
+      setPricesCached(false);
     } catch {
-      setPrices(FALLBACK_PRICES);
+      // Keep last known prices, just mark as cached
+      setPricesCached(true);
+    } finally {
+      setPricesLoading(false);
     }
   }, []);
 
@@ -89,7 +104,11 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <WalletContext.Provider value={{ wallet, prices, txHistory, connectWallet, copyAddr, addTx, showNotif, notification }}>
+    <WalletContext.Provider value={{
+      wallet, prices, pricesCached, pricesLoading, txHistory,
+      connectWallet, copyAddr, addTx, showNotif, notification,
+      refreshPrices: loadPrices,
+    }}>
       {children}
     </WalletContext.Provider>
   );
