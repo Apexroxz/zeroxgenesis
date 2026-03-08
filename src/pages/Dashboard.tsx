@@ -168,32 +168,42 @@ export default function Dashboard() {
             )}
           </div>
           <div className="divide-y divide-border">
-            {BALANCE_ENTRIES.map(([sym, amt]) => {
-              const tk = TOKEN_MAP.get(sym);
-              const p = prices[sym] || { usd: 0, chg: 0 };
-              const val = (amt * p.usd).toFixed(2);
-              const up = p.chg >= 0;
-              return (
-                <div key={sym} className="flex items-center justify-between px-5 py-3.5">
-                  <div className="flex items-center gap-3">
-                    <div
-                      className="w-9 h-9 rounded-full flex items-center justify-center text-base border"
-                      style={{ background: (tk?.color || '#333') + '22', color: tk?.color, borderColor: (tk?.color || '#fff') + '33' }}
-                    >
-                      {tk?.icon}
-                    </div>
-                    <div>
-                      <div className="font-semibold text-sm">{sym}</div>
-                      <div className="text-xs text-muted-foreground">{tk?.name}</div>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <div className="font-semibold text-sm">${val}</div>
-                    <div className={`text-xs ${up ? 'text-success' : 'text-destructive'}`}>{fmtChg(p.chg)}</div>
-                  </div>
+            {BALANCE_ENTRIES.length === 0 ? (
+              <div className="flex flex-col items-center justify-center py-10 px-5 text-center">
+                <div className="w-12 h-12 rounded-full bg-muted flex items-center justify-center mb-3">
+                  <Wallet size={20} className="text-muted-foreground" />
                 </div>
-              );
-            })}
+                <p className="text-sm font-medium text-muted-foreground mb-1">No holdings yet</p>
+                <p className="text-xs text-muted-foreground/70">Connect your wallet and deposit tokens to see them here</p>
+              </div>
+            ) : (
+              BALANCE_ENTRIES.map(([sym, amt]) => {
+                const tk = TOKEN_MAP.get(sym);
+                const p = prices[sym] || { usd: 0, chg: 0 };
+                const val = (amt * p.usd).toFixed(2);
+                const up = p.chg >= 0;
+                return (
+                  <div key={sym} className="flex items-center justify-between px-5 py-3.5">
+                    <div className="flex items-center gap-3">
+                      <div
+                        className="w-9 h-9 rounded-full flex items-center justify-center text-base border"
+                        style={{ background: (tk?.color || '#333') + '22', color: tk?.color, borderColor: (tk?.color || '#fff') + '33' }}
+                      >
+                        {tk?.icon}
+                      </div>
+                      <div>
+                        <div className="font-semibold text-sm">{sym}</div>
+                        <div className="text-xs text-muted-foreground">{tk?.name}</div>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <div className="font-semibold text-sm">${val}</div>
+                      <div className={`text-xs ${up ? 'text-success' : 'text-destructive'}`}>{fmtChg(p.chg)}</div>
+                    </div>
+                  </div>
+                );
+              })
+            )}
           </div>
         </div>
       </div>
