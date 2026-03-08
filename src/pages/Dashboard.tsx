@@ -1,17 +1,36 @@
 import { useNavigate } from 'react-router-dom';
 import { useWallet } from '@/lib/wallet-context';
 import { TOKENS, BALANCES, fmtPrice, fmtChg } from '@/lib/tokens';
-import { memo } from 'react';
+import { memo, useMemo } from 'react';
+
+const MINI_PRICE_SYMS = ['BTC', 'ETH', 'SOL', 'BNB', 'XRP'] as const;
+
+const ACTIONS = [
+  { icon: '↗', label: 'Send', path: '/send' },
+  { icon: '⇄', label: 'Swap', path: '/swap' },
+  { icon: '◎', label: 'Market', path: '/market' },
+] as const;
+
+const SECURITY_ITEMS = [
+  { icon: '🔐', title: 'Non-Custodial', sub: 'You hold your keys' },
+  { icon: '🛡️', title: 'End-to-End Encrypted', sub: 'TLS 1.3 + wallet signing' },
+  { icon: '⛓️', title: 'On-chain Verification', sub: 'Every tx is immutable' },
+] as const;
+
+const SECURITY_STRIP = ['🔒 NON-CUSTODIAL', '⛓️ ON-CHAIN', '🌐 CENSORSHIP-RESISTANT', '🔐 ENCRYPTED', '⚡ PERMISSIONLESS'] as const;
+
+// Pre-compute token lookup map
+const TOKEN_MAP = new Map(TOKENS.map(t => [t.sym, t]));
+const BALANCE_ENTRIES = Object.entries(BALANCES);
 
 export default function Dashboard() {
   const navigate = useNavigate();
   const { wallet, prices, pricesCached, pricesLoading, txHistory, copyAddr, refreshPrices } = useWallet();
 
-  const totalBalance = Object.entries(BALANCES).reduce((acc, [sym, amt]) => {
-    return acc + amt * (prices[sym]?.usd || 0);
-  }, 0);
-
-  const miniPriceSyms = ['BTC', 'ETH', 'SOL', 'BNB', 'XRP'];
+  const totalBalance = useMemo(() => 
+    BALANCE_ENTRIES.reduce((acc, [sym, amt]) => acc + amt * (prices[sym]?.usd || 0), 0),
+    [prices]
+  );
 
   return (
     <div className="relative z-[1] animate-fade-up pb-[80px] md:pb-5">
@@ -35,34 +54,35 @@ export default function Dashboard() {
 
       {/* Actions */}
       <div className="grid grid-cols-4 gap-2 px-4 md:px-7 pb-5 md:pb-7 md:flex md:gap-2.5 md:flex-wrap">
-        {[
-          { icon: '↗', label: 'Send', action: () => navigate('/send') },
-          { icon: '⇄', label: 'Swap', action: () => navigate('/swap') },
-          { icon: '◎', label: 'Market', action: () => navigate('/market') },
-          { icon: '⎘', label: 'Receive', action: copyAddr },
-        ].map(a => (
+        {ACTIONS.map(a => (
           <div
             key={a.label}
-            onClick={a.action}
+            onClick={() => navigate(a.path)}
             className="flex flex-col items-center gap-1.5 px-6 py-4 bg-card border border-border rounded-xl cursor-pointer transition-all min-w-[80px] hover:border-primary hover:bg-primary-dim hover:-translate-y-0.5 active:scale-95"
           >
             <span className="text-[1.4rem]">{a.icon}</span>
             <span className="font-mono text-[10px] text-muted-foreground tracking-wider uppercase">{a.label}</span>
           </div>
         ))}
+        <div
+          onClick={copyAddr}
+          className="flex flex-col items-center gap-1.5 px-6 py-4 bg-card border border-border rounded-xl cursor-pointer transition-all min-w-[80px] hover:border-primary hover:bg-primary-dim hover:-translate-y-0.5 active:scale-95"
+        >
+          <span className="text-[1.4rem]">⎘</span>
+          <span className="font-mono text-[10px] text-muted-foreground tracking-wider uppercase">Receive</span>
+        </div>
       </div>
 
       {/* Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 px-4 md:px-7 pb-5 md:pb-7">
-        {/* Holdings */}
         <Card
           title="Holdings"
           action={pricesLoading ? undefined : '↻ Refresh'}
           loadingAction={pricesLoading}
           onAction={refreshPrices}
         >
-          {Object.entries(BALANCES).map(([sym, amt]) => {
-            const tk = TOKENS.find(t => t.sym === sym);
+          {BALANCE_ENTRIES.map(([sym, amt]) => {
+            const tk = TOKEN_MAP.get(sym);
             const p = prices[sym] || { usd: 0, chg: 0 };
             const val = (amt * p.usd).toFixed(2);
             const up = p.chg >= 0;
@@ -90,7 +110,6 @@ export default function Dashboard() {
           })}
         </Card>
 
-        {/* Transactions */}
         <Card title="Transactions" action="View on Explorer ↗">
           {txHistory.map((tx, i) => (
             <div key={i} className="flex items-center justify-between py-2.5 border-b border-border last:border-b-0">
@@ -113,10 +132,9 @@ export default function Dashboard() {
           ))}
         </Card>
 
-        {/* Live Prices */}
         <Card title="Live Prices" action="Full Market →" onAction={() => navigate('/market')}>
-          {miniPriceSyms.map(sym => {
-            const tk = TOKENS.find(t => t.sym === sym);
+          {MINI_PRICE_SYMS.map(sym => {
+            const tk = TOKEN_MAP.get(sym);
             const p = prices[sym] || { usd: 0, chg: 0 };
             const up = p.chg >= 0;
             return (
@@ -139,13 +157,8 @@ export default function Dashboard() {
           })}
         </Card>
 
-        {/* Security */}
         <Card title="Security" badge="● SECURE">
-          {[
-            { icon: '🔐', title: 'Non-Custodial', sub: 'You hold your keys' },
-            { icon: '🛡️', title: 'End-to-End Encrypted', sub: 'TLS 1.3 + wallet signing' },
-            { icon: '⛓️', title: 'On-chain Verification', sub: 'Every tx is immutable' },
-          ].map(s => (
+          {SECURITY_ITEMS.map(s => (
             <div key={s.title} className="flex items-center justify-between py-2 last:border-b-0">
               <div className="flex items-center gap-2.5">
                 <div className="w-[34px] h-[34px] rounded-full flex items-center justify-center bg-success-dim text-success border border-success/20">
@@ -164,7 +177,7 @@ export default function Dashboard() {
 
       {/* Security Strip */}
       <div className="flex items-center justify-center gap-3 md:gap-5 px-4 md:px-7 py-4 mb-2 border-t border-border bg-muted flex-wrap">
-        {['🔒 NON-CUSTODIAL', '⛓️ ON-CHAIN', '🌐 CENSORSHIP-RESISTANT', '🔐 ENCRYPTED', '⚡ PERMISSIONLESS'].map(s => (
+        {SECURITY_STRIP.map(s => (
           <div key={s} className="flex items-center gap-1.5 font-mono text-[9px] text-faint tracking-wider">{s}</div>
         ))}
       </div>

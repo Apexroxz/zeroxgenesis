@@ -1,22 +1,22 @@
-import { useState, memo } from 'react';
+import { useState, useMemo, memo, useCallback } from 'react';
 import { Search, Star } from 'lucide-react';
 import { useWallet } from '@/lib/wallet-context';
 import { TOKENS, fmtPrice, fmtChg } from '@/lib/tokens';
 import { useWatchlist } from '@/hooks/use-watchlist';
 
-const TokenCard = memo(function TokenCard({ t, p, isFav, isLoggedIn, toggle }: {
+const TokenCard = memo(function TokenCard({ t, p, isFav, isLoggedIn, onToggle }: {
   t: typeof TOKENS[0];
   p: { usd: number; chg: number };
   isFav: boolean;
   isLoggedIn: boolean;
-  toggle: (sym: string) => void;
+  onToggle: () => void;
 }) {
   const up = p.chg >= 0;
   return (
     <div className="bg-card border border-border rounded-xl p-4 transition-colors cursor-default hover:border-primary/25 relative group">
       {isLoggedIn && (
         <button
-          onClick={() => toggle(t.sym)}
+          onClick={onToggle}
           className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity"
           title={isFav ? 'Remove from watchlist' : 'Add to watchlist'}
         >
@@ -54,13 +54,21 @@ export default function MarketPage() {
   const [query, setQuery] = useState('');
   const [showFavOnly, setShowFavOnly] = useState(false);
 
-  const filtered = TOKENS.filter(t => {
-    const matchesSearch =
-      t.sym.toLowerCase().includes(query.toLowerCase()) ||
-      t.name.toLowerCase().includes(query.toLowerCase());
-    const matchesFav = !showFavOnly || favorites.has(t.sym);
-    return matchesSearch && matchesFav;
-  });
+  // Debounced-style filtering with useMemo
+  const lowerQuery = query.toLowerCase();
+  const filtered = useMemo(() => 
+    TOKENS.filter(t => {
+      const matchesSearch =
+        t.sym.toLowerCase().includes(lowerQuery) ||
+        t.name.toLowerCase().includes(lowerQuery);
+      const matchesFav = !showFavOnly || favorites.has(t.sym);
+      return matchesSearch && matchesFav;
+    }),
+    [lowerQuery, showFavOnly, favorites]
+  );
+
+  // Stable toggle callbacks per token
+  const handleToggle = useCallback((sym: string) => toggle(sym), [toggle]);
 
   return (
     <div className="relative z-[1] animate-fade-up max-w-[900px] mx-auto px-4 md:px-5 py-6 md:py-8 pb-[80px] md:pb-[60px]">
@@ -125,7 +133,7 @@ export default function MarketPage() {
               p={p}
               isFav={favorites.has(t.sym)}
               isLoggedIn={isLoggedIn}
-              toggle={toggle}
+              onToggle={() => handleToggle(t.sym)}
             />
           );
         })}
