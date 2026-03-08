@@ -141,9 +141,9 @@ export default function MarketPage() {
   const handleToggle = useCallback((sym: string) => toggle(sym), [toggle]);
 
   return (
-    <div className="relative z-[1] animate-fade-up max-w-[900px] mx-auto px-4 md:px-5 py-6 md:py-8 pb-[80px] md:pb-[60px]">
-      <div className="font-display font-black text-[2rem] tracking-[2px] mb-1.5">LIVE MARKET</div>
-      <div className="font-mono text-[11px] text-muted-foreground tracking-wider mb-6">// REAL-TIME PRICES VIA COINGECKO API</div>
+    <div className="relative z-[1] animate-fade-up max-w-[900px] mx-auto px-4 md:px-5 py-5 md:py-8 pb-24 md:pb-[60px]">
+      <div className="font-display font-black text-2xl md:text-[2rem] tracking-[2px] mb-1">LIVE MARKET</div>
+      <div className="font-mono text-[10px] md:text-[11px] text-muted-foreground tracking-wider mb-5 md:mb-6">// REAL-TIME PRICES VIA COINGECKO API</div>
 
       <div className="flex gap-3 mb-3">
         <div className="relative flex-1">
