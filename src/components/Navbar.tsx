@@ -17,7 +17,7 @@ export default function Navbar() {
   const location = useLocation();
   const { wallet, connectWallet, copyAddr } = useWallet();
   const { theme, toggleTheme } = useTheme();
-  const { user, signOut } = useAuth();
+  const { user, profile, signOut } = useAuth();
   const [open, setOpen] = useState(false);
 
   const shortWallet = wallet ? wallet.slice(0, 6) + '...' + wallet.slice(-4) : null;
