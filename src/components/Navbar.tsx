@@ -1,0 +1,69 @@
+import { Link, useLocation } from 'react-router-dom';
+import { useWallet } from '@/lib/wallet-context';
+
+const NAV_ITEMS = [
+  { label: 'Dashboard', path: '/' },
+  { label: 'Send', path: '/send' },
+  { label: 'Swap', path: '/swap' },
+  { label: 'Market', path: '/market' },
+];
+
+export default function Navbar() {
+  const location = useLocation();
+  const { wallet, connectWallet, copyAddr } = useWallet();
+
+  const shortWallet = wallet ? wallet.slice(0, 6) + '...' + wallet.slice(-4) : null;
+
+  return (
+    <nav className="sticky top-0 z-[200] flex items-center justify-between px-7 h-[60px] bg-background/92 backdrop-blur-[24px] border-b border-border">
+      <Link to="/" className="flex items-center gap-2.5 no-underline">
+        <svg className="w-5 h-[34px] shrink-0" viewBox="0 0 120 200" fill="none">
+          <path d="M60 5 L85 130 L60 115 L35 130 Z" fill="hsl(12, 82%, 51%)" />
+          <path d="M60 115 L60 195" stroke="hsl(12, 82%, 51%)" strokeWidth="4" strokeLinecap="round" />
+          <path d="M60 130 L20 148 L60 138 Z" fill="hsl(12, 82%, 51%, 0.5)" />
+          <path d="M60 130 L100 148 L60 138 Z" fill="hsl(12, 82%, 51%, 0.5)" />
+        </svg>
+        <div className="flex flex-col leading-none">
+          <span className="font-mono text-[9px] text-primary tracking-[4px]">0x</span>
+          <span className="font-display font-bold text-lg tracking-[4px] text-foreground">GENESIS</span>
+        </div>
+      </Link>
+
+      <div className="flex gap-1">
+        {NAV_ITEMS.map(item => {
+          const isActive = location.pathname === item.path;
+          return (
+            <Link
+              key={item.path}
+              to={item.path}
+              className={`font-mono text-[11px] tracking-wider px-4 py-[7px] rounded-md uppercase transition-all no-underline ${
+                isActive
+                  ? 'text-primary bg-primary-dim border border-solid border-primary/25'
+                  : 'text-muted-foreground hover:text-foreground hover:bg-muted border border-transparent'
+              }`}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
+      </div>
+
+      <div className="flex items-center gap-2.5">
+        <div className="font-mono text-[10px] flex items-center gap-1.5 px-3 py-[5px] rounded bg-muted border border-border text-muted-foreground">
+          <span className={`w-1.5 h-1.5 rounded-full transition-colors ${wallet ? 'bg-success animate-pulse-dot' : 'bg-faint'}`} />
+          <span>{wallet ? 'Ethereum' : 'Not connected'}</span>
+        </div>
+        <button
+          onClick={wallet ? copyAddr : connectWallet}
+          className={`font-mono text-[11px] tracking-wider px-[18px] py-2 rounded-md border-none cursor-pointer transition-all ${
+            wallet
+              ? 'bg-muted text-success border border-solid border-success/30'
+              : 'bg-primary text-primary-foreground hover:bg-primary-light hover:shadow-[0_0_20px_hsl(var(--primary-glow))]'
+          }`}
+        >
+          {shortWallet || 'Connect Wallet'}
+        </button>
+      </div>
+    </nav>
+  );
+}
