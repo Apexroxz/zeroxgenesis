@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -6,12 +7,14 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { WalletProvider } from "@/lib/wallet-context";
 import Navbar from "@/components/Navbar";
 import Notification from "@/components/Notification";
-import Dashboard from "@/pages/Dashboard";
-import SendPage from "@/pages/SendPage";
-import SwapPage from "@/pages/SwapPage";
-import MarketPage from "@/pages/MarketPage";
-import NotFound from "./pages/NotFound";
 import Footer from "@/components/Footer";
+
+// Lazy load route components to reduce unused JS on initial render
+const Dashboard = lazy(() => import("@/pages/Dashboard"));
+const SendPage = lazy(() => import("@/pages/SendPage"));
+const SwapPage = lazy(() => import("@/pages/SwapPage"));
+const MarketPage = lazy(() => import("@/pages/MarketPage"));
+const NotFound = lazy(() => import("@/pages/NotFound"));
 
 const queryClient = new QueryClient();
 
@@ -24,13 +27,15 @@ const App = () => (
         <WalletProvider>
           <Navbar />
           <Notification />
-          <Routes>
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/send" element={<SendPage />} />
-            <Route path="/swap" element={<SwapPage />} />
-            <Route path="/market" element={<MarketPage />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <Suspense fallback={<div className="min-h-screen" />}>
+            <Routes>
+              <Route path="/" element={<Dashboard />} />
+              <Route path="/send" element={<SendPage />} />
+              <Route path="/swap" element={<SwapPage />} />
+              <Route path="/market" element={<MarketPage />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
           <Footer />
         </WalletProvider>
       </BrowserRouter>
