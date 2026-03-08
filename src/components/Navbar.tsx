@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useWallet } from '@/lib/wallet-context';
 import { useTheme } from '@/hooks/use-theme';
+import { useAuth } from '@/hooks/use-auth';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
 
 const NAV_ITEMS = [
@@ -15,9 +16,13 @@ export default function Navbar() {
   const location = useLocation();
   const { wallet, connectWallet, copyAddr } = useWallet();
   const { theme, toggleTheme } = useTheme();
+  const { user, signOut } = useAuth();
   const [open, setOpen] = useState(false);
 
   const shortWallet = wallet ? wallet.slice(0, 6) + '...' + wallet.slice(-4) : null;
+
+  // Hide navbar on auth page
+  if (location.pathname === '/auth') return null;
 
   return (
     <nav className="sticky top-0 z-[200] flex items-center justify-between px-4 md:px-7 h-[60px] bg-background/92 backdrop-blur-[24px] border-b border-border">
@@ -54,7 +59,7 @@ export default function Navbar() {
         })}
       </div>
 
-      {/* Desktop wallet */}
+      {/* Desktop wallet + auth */}
       <div className="hidden md:flex items-center gap-2.5">
         <button
           onClick={toggleTheme}
@@ -85,6 +90,14 @@ export default function Navbar() {
         >
           {shortWallet || 'Connect Wallet'}
         </button>
+        {user && (
+          <button
+            onClick={signOut}
+            className="font-mono text-[10px] tracking-wider px-3 py-2 rounded-md bg-muted border border-border text-muted-foreground hover:text-foreground hover:bg-card transition-all cursor-pointer"
+          >
+            Sign Out
+          </button>
+        )}
       </div>
 
       {/* Mobile hamburger */}
@@ -156,6 +169,18 @@ export default function Navbar() {
               );
             })}
           </div>
+
+          {/* Sign out */}
+          {user && (
+            <div className="px-2 mt-4">
+              <button
+                onClick={() => { signOut(); setOpen(false); }}
+                className="w-full font-mono text-[11px] tracking-wider px-4 py-3 rounded-md bg-muted border border-border text-muted-foreground hover:text-destructive transition-all cursor-pointer"
+              >
+                SIGN OUT
+              </button>
+            </div>
+          )}
         </SheetContent>
       </Sheet>
     </nav>
