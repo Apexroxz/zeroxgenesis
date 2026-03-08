@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useWallet } from '@/lib/wallet-context';
+import { useTheme } from '@/hooks/use-theme';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
 
 const NAV_ITEMS = [
