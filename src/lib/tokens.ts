@@ -7,16 +7,29 @@ export interface Token {
 }
 
 export const TOKENS: Token[] = [
+  { id: 'bitcoin', sym: 'BTC', name: 'Bitcoin', icon: '₿', color: '#f7931a' },
   { id: 'ethereum', sym: 'ETH', name: 'Ethereum', icon: '◎', color: '#627eea' },
+  { id: 'solana', sym: 'SOL', name: 'Solana', icon: '◐', color: '#9945ff' },
+  { id: 'binancecoin', sym: 'BNB', name: 'BNB', icon: '◆', color: '#f3ba2f' },
+  { id: 'ripple', sym: 'XRP', name: 'XRP', icon: '✕', color: '#00aae4' },
+  { id: 'cardano', sym: 'ADA', name: 'Cardano', icon: '◈', color: '#0033ad' },
+  { id: 'dogecoin', sym: 'DOGE', name: 'Dogecoin', icon: 'Ð', color: '#c2a633' },
+  { id: 'avalanche-2', sym: 'AVAX', name: 'Avalanche', icon: '▲', color: '#e84142' },
+  { id: 'polkadot', sym: 'DOT', name: 'Polkadot', icon: '●', color: '#e6007a' },
+  { id: 'matic-network', sym: 'MATIC', name: 'Polygon', icon: '◆', color: '#8247e5' },
+  { id: 'chainlink', sym: 'LINK', name: 'Chainlink', icon: '⬡', color: '#2a5ada' },
+  { id: 'uniswap', sym: 'UNI', name: 'Uniswap', icon: '🦄', color: '#ff007a' },
+  { id: 'litecoin', sym: 'LTC', name: 'Litecoin', icon: 'Ł', color: '#bfbbbb' },
+  { id: 'cosmos', sym: 'ATOM', name: 'Cosmos', icon: '⚛', color: '#2e3148' },
+  { id: 'stellar', sym: 'XLM', name: 'Stellar', icon: '✦', color: '#14b6e7' },
+  { id: 'tron', sym: 'TRX', name: 'TRON', icon: '◬', color: '#ef0027' },
+  { id: 'near', sym: 'NEAR', name: 'NEAR Protocol', icon: '◉', color: '#00c08b' },
+  { id: 'aptos', sym: 'APT', name: 'Aptos', icon: '◎', color: '#4dcab2' },
+  { id: 'arbitrum', sym: 'ARB', name: 'Arbitrum', icon: '◇', color: '#28a0f0' },
+  { id: 'optimism', sym: 'OP', name: 'Optimism', icon: '◉', color: '#ff0420' },
   { id: 'usd-coin', sym: 'USDC', name: 'USD Coin', icon: '◈', color: '#2775ca' },
   { id: 'tether', sym: 'USDT', name: 'Tether', icon: '◇', color: '#26a17b' },
   { id: 'dai', sym: 'DAI', name: 'Dai', icon: '◉', color: '#f5ac37' },
-  { id: 'matic-network', sym: 'MATIC', name: 'Polygon', icon: '◆', color: '#8247e5' },
-  { id: 'binancecoin', sym: 'BNB', name: 'BNB', icon: '◆', color: '#f3ba2f' },
-  { id: 'solana', sym: 'SOL', name: 'Solana', icon: '◐', color: '#9945ff' },
-  { id: 'bitcoin', sym: 'BTC', name: 'Bitcoin', icon: '₿', color: '#f7931a' },
-  { id: 'chainlink', sym: 'LINK', name: 'Chainlink', icon: '⬡', color: '#2a5ada' },
-  { id: 'uniswap', sym: 'UNI', name: 'Uniswap', icon: '🦄', color: '#ff007a' },
 ];
 
 export const BALANCES: Record<string, number> = {
