@@ -8,9 +8,11 @@ import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 
 const NAV_ITEMS = [
   { label: 'Dashboard', path: '/' },
+  { label: 'Invest', path: '/invest' },
+  { label: 'Earn', path: '/earn' },
+  { label: 'Market', path: '/market' },
   { label: 'Send', path: '/send' },
   { label: 'Swap', path: '/swap' },
-  { label: 'Market', path: '/market' },
 ];
 
 export default function Navbar() {

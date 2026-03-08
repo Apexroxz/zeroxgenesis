@@ -58,12 +58,10 @@ export const PortfolioChart = memo(function PortfolioChart({
   const fillId = 'portfolioGradient';
 
   return (
-    <div className="bg-card border border-border rounded-[14px] overflow-hidden">
-      <div className="flex items-center justify-between px-[18px] py-3.5 border-b border-border bg-muted">
-        <span className="font-mono text-[11px] tracking-[2px] text-muted-foreground uppercase">
-          // PORTFOLIO · 30D
-        </span>
-        <span className={`font-mono text-[10px] ${isUp ? 'text-success' : 'text-destructive'}`}>
+    <div className="bg-card border border-border rounded-2xl overflow-hidden">
+      <div className="flex items-center justify-between px-5 py-3.5 border-b border-border">
+        <span className="font-semibold text-sm">Portfolio · 30D</span>
+        <span className={`text-xs font-medium ${isUp ? 'text-success' : 'text-destructive'}`}>
           {isUp ? '▲' : '▼'} {((data[data.length - 1].value / data[0].value - 1) * 100).toFixed(2)}%
         </span>
       </div>

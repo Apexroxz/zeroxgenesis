@@ -1,13 +1,13 @@
 import { memo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Home, ArrowUpRight, ArrowLeftRight, BarChart3, User } from 'lucide-react';
+import { Home, TrendingUp, BarChart3, Coins, User } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth';
 
 const TABS = [
   { icon: Home, label: 'Home', path: '/' },
-  { icon: ArrowUpRight, label: 'Send', path: '/send' },
-  { icon: ArrowLeftRight, label: 'Swap', path: '/swap' },
-  { icon: BarChart3, label: 'Market', path: '/market' },
+  { icon: TrendingUp, label: 'Invest', path: '/invest' },
+  { icon: BarChart3, label: 'Earn', path: '/earn' },
+  { icon: Coins, label: 'Market', path: '/market' },
   { icon: User, label: 'Profile', path: '/profile' },
 ];
 
