@@ -3,6 +3,11 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version',
 };
 
+const ALLOWED_IDS = new Set([
+  'ethereum', 'usd-coin', 'tether', 'dai', 'matic-network',
+  'binancecoin', 'solana', 'bitcoin', 'chainlink', 'uniswap',
+]);
+
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response(null, { headers: corsHeaders });
@@ -10,10 +15,25 @@ Deno.serve(async (req) => {
 
   try {
     const { ids } = await req.json();
-    if (!ids) throw new Error('Missing ids parameter');
+    if (!ids || typeof ids !== 'string') {
+      return new Response(JSON.stringify({ error: 'Invalid request' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
+
+    // Whitelist validation — only allow known token IDs
+    const requested = ids.split(',').map(s => s.trim());
+    const safe = requested.filter(id => ALLOWED_IDS.has(id));
+    if (safe.length === 0) {
+      return new Response(JSON.stringify({ error: 'No valid token ids' }), {
+        status: 400,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
 
     const res = await fetch(
-      `https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(ids)}&vs_currencies=usd&include_24hr_change=true`
+      `https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(safe.join(','))}&vs_currencies=usd&include_24hr_change=true`
     );
     const data = await res.json();
 
@@ -21,7 +41,8 @@ Deno.serve(async (req) => {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
   } catch (e) {
-    return new Response(JSON.stringify({ error: (e as Error).message }), {
+    console.error('coingecko-prices error:', e);
+    return new Response(JSON.stringify({ error: 'Failed to fetch price data' }), {
       status: 500,
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
     });
