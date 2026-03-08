@@ -43,7 +43,7 @@ export default function InvestPage() {
   }, [query, category]);
 
   return (
-    <div className="relative z-[1] animate-fade-up max-w-[900px] mx-auto px-5 md:px-8 py-6 md:py-8 pb-[80px] md:pb-[60px]">
+    <div className="relative z-[1] animate-fade-up max-w-[900px] mx-auto px-4 md:px-8 py-5 md:py-8 pb-24 md:pb-[60px]">
       <h1 className="text-3xl font-bold mb-1">Invest</h1>
       <p className="text-sm text-muted-foreground mb-5">Discover and track crypto assets</p>
 

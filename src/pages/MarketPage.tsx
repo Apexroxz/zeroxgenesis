@@ -141,9 +141,9 @@ export default function MarketPage() {
   const handleToggle = useCallback((sym: string) => toggle(sym), [toggle]);
 
   return (
-    <div className="relative z-[1] animate-fade-up max-w-[900px] mx-auto px-4 md:px-5 py-6 md:py-8 pb-[80px] md:pb-[60px]">
-      <div className="font-display font-black text-[2rem] tracking-[2px] mb-1.5">LIVE MARKET</div>
-      <div className="font-mono text-[11px] text-muted-foreground tracking-wider mb-6">// REAL-TIME PRICES VIA COINGECKO API</div>
+    <div className="relative z-[1] animate-fade-up max-w-[900px] mx-auto px-4 md:px-5 py-5 md:py-8 pb-24 md:pb-[60px]">
+      <div className="font-display font-black text-2xl md:text-[2rem] tracking-[2px] mb-1">LIVE MARKET</div>
+      <div className="font-mono text-[10px] md:text-[11px] text-muted-foreground tracking-wider mb-5 md:mb-6">// REAL-TIME PRICES VIA COINGECKO API</div>
 
       <div className="flex gap-3 mb-3">
         <div className="relative flex-1">
@@ -218,7 +218,7 @@ export default function MarketPage() {
       </div>
 
       {pricesLoading && (
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3 mb-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-3">
           {Array.from({ length: 6 }).map((_, i) => (
             <div key={i} className="bg-card border border-border rounded-xl p-4 animate-pulse">
               <div className="flex items-center gap-2.5 mb-3">
@@ -241,7 +241,7 @@ export default function MarketPage() {
       )}
 
       {viewMode === 'grid' ? (
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
           {filtered.map(t => {
             const p = prices[t.sym] || { usd: 0, chg: 0 };
             return (

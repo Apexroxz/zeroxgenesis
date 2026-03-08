@@ -38,7 +38,7 @@ export default function SendPage() {
   };
 
   return (
-    <div className="relative z-[1] animate-fade-up max-w-[480px] mx-auto py-10 px-5 pb-[80px] md:pb-[60px]">
+    <div className="relative z-[1] animate-fade-up max-w-[480px] mx-auto py-6 md:py-10 px-4 md:px-5 pb-24 md:pb-[60px]">
       <div className="bg-card border border-border rounded-[18px] overflow-hidden">
         <div className="px-[22px] py-[18px] border-b border-border bg-muted flex items-center gap-2.5">
           <div className="w-[30px] h-[30px] bg-primary-dim border border-primary/25 rounded-lg flex items-center justify-center text-primary">↗</div>
