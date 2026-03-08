@@ -1,8 +1,17 @@
 import { useState, useMemo, memo, useCallback } from 'react';
-import { Search, Star } from 'lucide-react';
+import { Search, Star, ArrowUpDown } from 'lucide-react';
 import { useWallet } from '@/lib/wallet-context';
 import { TOKENS, fmtPrice, fmtChg } from '@/lib/tokens';
 import { useWatchlist } from '@/hooks/use-watchlist';
+
+type SortKey = 'name' | 'price' | 'change';
+type SortDir = 'asc' | 'desc';
+
+const SORT_OPTIONS: { key: SortKey; label: string }[] = [
+  { key: 'name', label: 'Name' },
+  { key: 'price', label: 'Price' },
+  { key: 'change', label: '24h %' },
+];
 
 const TokenCard = memo(function TokenCard({ t, p, isFav, isLoggedIn, onToggle }: {
   t: typeof TOKENS[0];
