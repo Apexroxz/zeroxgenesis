@@ -65,7 +65,7 @@ export const PortfolioChart = memo(function PortfolioChart({
           {isUp ? '▲' : '▼'} {((data[data.length - 1].value / data[0].value - 1) * 100).toFixed(2)}%
         </span>
       </div>
-      <div className="px-2 pt-4 pb-2 h-[200px]">
+      <div className="px-2 pt-4 pb-2 h-[200px]" style={{ contain: 'layout style paint' }}>
         <ResponsiveContainer width="100%" height="100%">
           <AreaChart data={data} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}>
             <defs>
