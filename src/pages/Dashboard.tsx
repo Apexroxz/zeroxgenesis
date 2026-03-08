@@ -15,7 +15,7 @@ export default function Dashboard() {
   return (
     <div className="relative z-[1] animate-fade-up">
       {/* Hero */}
-      <div className="px-7 pt-10 pb-7 flex flex-col gap-1.5">
+      <div className="px-4 md:px-7 pt-8 md:pt-10 pb-5 md:pb-7 flex flex-col gap-1.5">
         <div className="font-mono text-[11px] text-muted-foreground tracking-[2px] uppercase">// PORTFOLIO BALANCE</div>
         <div className="font-display font-black text-[clamp(2.4rem,5vw,3.8rem)] tracking-tight leading-none">
           $<span className="text-primary">{totalBalance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
@@ -26,7 +26,7 @@ export default function Dashboard() {
       </div>
 
       {/* Actions */}
-      <div className="flex gap-2.5 px-7 pb-7 flex-wrap">
+      <div className="grid grid-cols-4 gap-2 px-4 md:px-7 pb-5 md:pb-7 md:flex md:gap-2.5 md:flex-wrap">
         {[
           { icon: '↗', label: 'Send', action: () => navigate('/send') },
           { icon: '⇄', label: 'Swap', action: () => navigate('/swap') },
@@ -45,7 +45,7 @@ export default function Dashboard() {
       </div>
 
       {/* Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 px-7 pb-7">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 px-4 md:px-7 pb-5 md:pb-7">
         {/* Holdings */}
         <Card title="Holdings" action="↻ Refresh">
           {Object.entries(BALANCES).map(([sym, amt]) => {
@@ -150,7 +150,7 @@ export default function Dashboard() {
       </div>
 
       {/* Security Strip */}
-      <div className="flex items-center justify-center gap-5 px-7 py-2.5 border-t border-border bg-muted flex-wrap">
+      <div className="flex items-center justify-center gap-3 md:gap-5 px-4 md:px-7 py-2.5 border-t border-border bg-muted flex-wrap">
         {['🔒 NON-CUSTODIAL', '⛓️ ON-CHAIN', '🌐 CENSORSHIP-RESISTANT', '🔐 ENCRYPTED', '⚡ PERMISSIONLESS'].map(s => (
           <div key={s} className="flex items-center gap-1.5 font-mono text-[9px] text-faint tracking-wider">{s}</div>
         ))}
