@@ -2,14 +2,18 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 
+type Mode = 'login' | 'signup' | 'forgot';
+
 export default function AuthPage() {
-  const [isLogin, setIsLogin] = useState(true);
+  const [mode, setMode] = useState<Mode>('login');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
+
+  const switchMode = (m: Mode) => { setMode(m); setError(null); setMessage(null); };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -18,7 +22,13 @@ export default function AuthPage() {
     setLoading(true);
 
     try {
-      if (isLogin) {
+      if (mode === 'forgot') {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: `${window.location.origin}/reset-password`,
+        });
+        if (error) throw error;
+        setMessage('Check your email for a password reset link.');
+      } else if (mode === 'login') {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;
         navigate('/');
@@ -38,6 +48,10 @@ export default function AuthPage() {
     }
   };
 
+  const title = mode === 'forgot' ? 'Reset password' : mode === 'login' ? 'Welcome back' : 'Create account';
+  const subtitle = mode === 'forgot' ? 'Enter your email to receive a reset link' : mode === 'login' ? 'Sign in to your wallet' : 'Sign up to get started';
+  const btnLabel = mode === 'forgot' ? 'Send Reset Link' : mode === 'login' ? 'Sign In' : 'Sign Up';
+
   return (
     <main className="min-h-screen flex items-center justify-center px-4 bg-background">
       <div className="w-full max-w-sm">
@@ -56,18 +70,12 @@ export default function AuthPage() {
         </div>
 
         <div className="bg-card border border-border rounded-lg p-6">
-          <h1 className="font-display text-xl font-bold text-foreground mb-1 text-center">
-            {isLogin ? 'Welcome back' : 'Create account'}
-          </h1>
-          <p className="font-mono text-[11px] text-muted-foreground text-center mb-6">
-            {isLogin ? 'Sign in to your wallet' : 'Sign up to get started'}
-          </p>
+          <h1 className="font-display text-xl font-bold text-foreground mb-1 text-center">{title}</h1>
+          <p className="font-mono text-[11px] text-muted-foreground text-center mb-6">{subtitle}</p>
 
           <form onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div>
-              <label className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-1 block">
-                Email
-              </label>
+              <label className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-1 block">Email</label>
               <input
                 type="email"
                 value={email}
@@ -77,30 +85,26 @@ export default function AuthPage() {
                 placeholder="you@example.com"
               />
             </div>
-            <div>
-              <label className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-1 block">
-                Password
-              </label>
-              <input
-                type="password"
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-                required
-                minLength={6}
-                className="w-full px-3 py-2.5 bg-muted/30 border border-border rounded-md font-mono text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary transition-colors"
-                placeholder="••••••••"
-              />
-            </div>
+            {mode !== 'forgot' && (
+              <div>
+                <label className="font-mono text-[10px] uppercase tracking-wider text-muted-foreground mb-1 block">Password</label>
+                <input
+                  type="password"
+                  value={password}
+                  onChange={e => setPassword(e.target.value)}
+                  required
+                  minLength={6}
+                  className="w-full px-3 py-2.5 bg-muted/30 border border-border rounded-md font-mono text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:border-primary transition-colors"
+                  placeholder="••••••••"
+                />
+              </div>
+            )}
 
             {error && (
-              <p className="font-mono text-[11px] text-destructive bg-destructive/10 px-3 py-2 rounded-md">
-                {error}
-              </p>
+              <p className="font-mono text-[11px] text-destructive bg-destructive/10 px-3 py-2 rounded-md">{error}</p>
             )}
             {message && (
-              <p className="font-mono text-[11px] text-success bg-success-dim px-3 py-2 rounded-md">
-                {message}
-              </p>
+              <p className="font-mono text-[11px] text-success bg-success-dim px-3 py-2 rounded-md">{message}</p>
             )}
 
             <button
@@ -108,16 +112,24 @@ export default function AuthPage() {
               disabled={loading}
               className="w-full font-mono text-[11px] tracking-wider uppercase px-4 py-3 rounded-md bg-primary text-primary-foreground hover:bg-primary-light transition-all cursor-pointer disabled:opacity-50 border-none"
             >
-              {loading ? 'Please wait...' : isLogin ? 'Sign In' : 'Sign Up'}
+              {loading ? 'Please wait...' : btnLabel}
             </button>
           </form>
 
-          <div className="mt-5 text-center">
+          <div className="mt-5 flex flex-col items-center gap-2">
+            {mode === 'login' && (
+              <button
+                onClick={() => switchMode('forgot')}
+                className="font-mono text-[11px] text-muted-foreground hover:text-primary transition-colors bg-transparent border-none cursor-pointer"
+              >
+                Forgot password?
+              </button>
+            )}
             <button
-              onClick={() => { setIsLogin(!isLogin); setError(null); setMessage(null); }}
+              onClick={() => switchMode(mode === 'signup' ? 'login' : mode === 'login' ? 'signup' : 'login')}
               className="font-mono text-[11px] text-muted-foreground hover:text-primary transition-colors bg-transparent border-none cursor-pointer"
             >
-              {isLogin ? "Don't have an account? Sign up" : 'Already have an account? Sign in'}
+              {mode === 'signup' ? 'Already have an account? Sign in' : mode === 'login' ? "Don't have an account? Sign up" : 'Back to sign in'}
             </button>
           </div>
         </div>
