@@ -218,7 +218,7 @@ export default function MarketPage() {
       </div>
 
       {pricesLoading && (
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(260px,1fr))] gap-3 mb-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-3">
           {Array.from({ length: 6 }).map((_, i) => (
             <div key={i} className="bg-card border border-border rounded-xl p-4 animate-pulse">
               <div className="flex items-center gap-2.5 mb-3">

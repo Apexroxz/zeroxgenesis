@@ -20,8 +20,8 @@ export default memo(function BottomTabs() {
   const tabs = user ? TABS : TABS.filter(t => t.path !== '/profile');
 
   return (
-    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-[200] bg-card/80 backdrop-blur-xl border-t border-border safe-area-bottom">
-      <div className="flex items-center justify-around h-[64px] px-2">
+    <nav className="md:hidden fixed bottom-0 left-0 right-0 z-[200] bg-card/95 backdrop-blur-2xl border-t border-border/60 safe-area-bottom shadow-[0_-4px_20px_hsl(var(--background)/0.8)]">
+      <div className="flex items-center justify-around h-[60px] px-1">
         {tabs.map(tab => {
           const isActive = location.pathname === tab.path;
           const Icon = tab.icon;

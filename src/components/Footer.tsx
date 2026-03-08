@@ -1,6 +1,6 @@
 export default function Footer() {
   return (
-    <footer className="relative z-[1] border-t border-border bg-card/50 mt-auto">
+    <footer className="hidden md:block relative z-[1] border-t border-border bg-card/50 mt-auto">
       <div className="flex flex-col md:flex-row items-center justify-between gap-3 px-4 md:px-7 py-5">
         <span className="font-mono text-[10px] text-muted-foreground tracking-wider">
           © {new Date().getFullYear()} 0xGenesis. All rights reserved.
