@@ -34,11 +34,11 @@ const App = () => (
             <Routes>
               <Route path="/auth" element={<AuthPage />} />
               <Route path="/reset-password" element={<ResetPasswordPage />} />
-              <Route path="/" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-              <Route path="/send" element={<ProtectedRoute><SendPage /></ProtectedRoute>} />
-              <Route path="/swap" element={<ProtectedRoute><SwapPage /></ProtectedRoute>} />
-              <Route path="/market" element={<ProtectedRoute><MarketPage /></ProtectedRoute>} />
-              <Route path="/profile" element={<ProtectedRoute><ProfilePage /></ProtectedRoute>} />
+              <Route path="/" element={<Dashboard />} />
+              <Route path="/send" element={<SendPage />} />
+              <Route path="/swap" element={<SwapPage />} />
+              <Route path="/market" element={<MarketPage />} />
+              <Route path="/profile" element={<ProfilePage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
