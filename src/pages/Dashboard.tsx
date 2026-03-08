@@ -15,7 +15,7 @@ export default function Dashboard() {
   return (
     <div className="relative z-[1] animate-fade-up">
       {/* Hero */}
-      <div className="px-7 pt-10 pb-7 flex flex-col gap-1.5">
+      <div className="px-4 md:px-7 pt-8 md:pt-10 pb-5 md:pb-7 flex flex-col gap-1.5">
         <div className="font-mono text-[11px] text-muted-foreground tracking-[2px] uppercase">// PORTFOLIO BALANCE</div>
         <div className="font-display font-black text-[clamp(2.4rem,5vw,3.8rem)] tracking-tight leading-none">
           $<span className="text-primary">{totalBalance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
