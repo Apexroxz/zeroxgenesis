@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { useWallet } from '@/lib/wallet-context';
 import { TOKENS, BALANCES, fmtPrice, fmtChg } from '@/lib/tokens';
 import { memo, useMemo } from 'react';
+import { PortfolioChart } from '@/components/PortfolioChart';
 
 const MINI_PRICE_SYMS = ['BTC', 'ETH', 'SOL', 'BNB', 'XRP'] as const;
 
@@ -71,6 +72,11 @@ export default function Dashboard() {
           <span className="text-[1.4rem]">⎘</span>
           <span className="font-mono text-[10px] text-muted-foreground tracking-wider uppercase">Receive</span>
         </div>
+      </div>
+
+      {/* Portfolio Chart */}
+      <div className="px-4 md:px-7 pb-3.5">
+        <PortfolioChart prices={prices} />
       </div>
 
       {/* Grid */}
