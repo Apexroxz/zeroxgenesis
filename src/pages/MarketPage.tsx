@@ -57,11 +57,47 @@ const TokenCard = memo(function TokenCard({ t, p, isFav, isLoggedIn, onToggle }:
   );
 });
 
+const TokenRow = memo(function TokenRow({ t, p, isFav, isLoggedIn, onToggle }: {
+  t: typeof TOKENS[0];
+  p: { usd: number; chg: number };
+  isFav: boolean;
+  isLoggedIn: boolean;
+  onToggle: () => void;
+}) {
+  const up = p.chg >= 0;
+  return (
+    <div className="flex items-center gap-3 px-4 py-3 border-b border-border last:border-b-0 hover:bg-muted/40 transition-colors">
+      <div
+        className="w-8 h-8 rounded-full flex items-center justify-center text-sm border shrink-0"
+        style={{ background: t.color + '22', color: t.color, borderColor: t.color + '44' }}
+      >
+        {t.icon}
+      </div>
+      <div className="flex-1 min-w-0">
+        <div className="font-display font-bold text-sm tracking-wider">{t.sym}</div>
+        <div className="font-mono text-[9px] text-muted-foreground truncate">{t.name}</div>
+      </div>
+      <div className="font-mono text-sm text-right min-w-[80px]">{fmtPrice(p.usd)}</div>
+      <span className={`font-mono text-[11px] px-2.5 py-[3px] rounded min-w-[70px] text-center ${up ? 'text-success bg-success-dim' : 'text-destructive bg-destructive/10'}`}>
+        {fmtChg(p.chg)}
+      </span>
+      {isLoggedIn && (
+        <button onClick={onToggle} className="shrink-0" title={isFav ? 'Remove from watchlist' : 'Add to watchlist'}>
+          <Star size={14} className={isFav ? 'fill-primary text-primary' : 'text-muted-foreground hover:text-primary'} />
+        </button>
+      )}
+    </div>
+  );
+});
+
+type ViewMode = 'grid' | 'list';
+
 export default function MarketPage() {
   const { prices, pricesLoading } = useWallet();
   const { favorites, toggle, isLoggedIn } = useWatchlist();
   const [query, setQuery] = useState('');
   const [showFavOnly, setShowFavOnly] = useState(false);
+  const [viewMode, setViewMode] = useState<ViewMode>('grid');
 
   const [sortKey, setSortKey] = useState<SortKey>('name');
   const [sortDir, setSortDir] = useState<SortDir>('asc');
