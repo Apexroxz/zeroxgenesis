@@ -1,7 +1,6 @@
 import React, { createContext, useContext, useState, useCallback, useEffect, useRef, useMemo } from 'react';
 import { TOKENS, FALLBACK_PRICES, type PriceInfo } from './tokens';
 import { supabase } from '@/integrations/supabase/client';
-import { useAuth } from '@/hooks/use-auth';
 
 interface TxRecord {
   dir: 'in' | 'out';
