@@ -81,7 +81,7 @@ export default function Dashboard() {
 
         {/* Transactions */}
         <Card title="Transactions" action="View on Explorer ↗">
-          {wallet ? txHistory.map((tx, i) => (
+          {txHistory.map((tx, i) => (
             <div key={i} className="flex items-center justify-between py-2.5 border-b border-border last:border-b-0">
               <div className={`w-8 h-8 rounded-lg flex items-center justify-center text-sm border ${
                 tx.dir === 'out' ? 'bg-destructive/10 border-destructive/20' : 'bg-success-dim border-success/20'
@@ -94,12 +94,12 @@ export default function Dashboard() {
               </div>
               <div className="text-right">
                 <div className={`font-mono text-xs ${tx.dir === 'out' ? 'text-destructive' : 'text-success'}`}>{tx.amt}</div>
-                <div className="font-mono text-[9px] text-primary cursor-pointer mt-0.5">{tx.hash} ↗</div>
+                <a href={`https://etherscan.io/tx/${tx.hash}`} target="_blank" rel="noopener noreferrer" className="font-mono text-[9px] text-primary hover:underline mt-0.5 block no-underline">
+                  {tx.hash} ↗
+                </a>
               </div>
             </div>
-          )) : (
-            <div className="font-mono text-[11px] text-faint py-5 text-center">Connect wallet to view transactions</div>
-          )}
+          ))}
         </Card>
 
         {/* Live Prices */}
