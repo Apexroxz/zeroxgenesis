@@ -26,7 +26,7 @@ export default function Dashboard() {
       </div>
 
       {/* Actions */}
-      <div className="flex gap-2.5 px-7 pb-7 flex-wrap">
+      <div className="grid grid-cols-4 gap-2 px-4 md:px-7 pb-5 md:pb-7 md:flex md:gap-2.5 md:flex-wrap">
         {[
           { icon: '↗', label: 'Send', action: () => navigate('/send') },
           { icon: '⇄', label: 'Swap', action: () => navigate('/swap') },
