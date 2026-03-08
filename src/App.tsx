@@ -41,6 +41,8 @@ const App = () => (
               <Route path="/send" element={<SendPage />} />
               <Route path="/swap" element={<SwapPage />} />
               <Route path="/market" element={<MarketPage />} />
+              <Route path="/invest" element={<InvestPage />} />
+              <Route path="/earn" element={<EarnPage />} />
               <Route path="/profile" element={<ProfilePage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
