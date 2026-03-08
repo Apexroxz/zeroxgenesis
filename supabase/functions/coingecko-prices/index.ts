@@ -9,8 +9,8 @@ Deno.serve(async (req) => {
   }
 
   try {
-    const url = new URL(req.url);
-    const ids = url.searchParams.get('ids') || '';
+    const { ids } = await req.json();
+    if (!ids) throw new Error('Missing ids parameter');
 
     const res = await fetch(
       `https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(ids)}&vs_currencies=usd&include_24hr_change=true`
