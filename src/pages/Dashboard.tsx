@@ -4,7 +4,7 @@ import { TOKENS, BALANCES, fmtPrice, fmtChg } from '@/lib/tokens';
 
 export default function Dashboard() {
   const navigate = useNavigate();
-  const { wallet, prices, txHistory, copyAddr } = useWallet();
+  const { wallet, prices, pricesCached, pricesLoading, txHistory, copyAddr, refreshPrices } = useWallet();
 
   const totalBalance = Object.entries(BALANCES).reduce((acc, [sym, amt]) => {
     return acc + amt * (prices[sym]?.usd || 0);
@@ -16,7 +16,12 @@ export default function Dashboard() {
     <div className="relative z-[1] animate-fade-up">
       {/* Hero */}
       <div className="px-4 md:px-7 pt-8 md:pt-10 pb-5 md:pb-7 flex flex-col gap-1.5">
-        <div className="font-mono text-[11px] text-muted-foreground tracking-[2px] uppercase">// PORTFOLIO BALANCE</div>
+        <div className="font-mono text-[11px] text-muted-foreground tracking-[2px] uppercase flex items-center gap-2">
+          // PORTFOLIO BALANCE
+          {pricesCached && (
+            <span className="text-[9px] text-accent-foreground bg-accent px-1.5 py-0.5 rounded">(cached)</span>
+          )}
+        </div>
         <div className="font-display font-black text-[clamp(2.4rem,5vw,3.8rem)] tracking-tight leading-none">
           $<span className="text-primary">{(wallet ? totalBalance : 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>
         </div>
@@ -49,7 +54,12 @@ export default function Dashboard() {
       {/* Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 px-4 md:px-7 pb-5 md:pb-7">
         {/* Holdings */}
-        <Card title="Holdings" action="↻ Refresh">
+        <Card
+          title="Holdings"
+          action={pricesLoading ? undefined : '↻ Refresh'}
+          loadingAction={pricesLoading}
+          onAction={refreshPrices}
+        >
           {Object.entries(BALANCES).map(([sym, amt]) => {
             const tk = TOKENS.find(t => t.sym === sym);
             const p = prices[sym] || { usd: 0, chg: 0 };
@@ -152,7 +162,7 @@ export default function Dashboard() {
       </div>
 
       {/* Security Strip */}
-      <div className="flex items-center justify-center gap-3 md:gap-5 px-4 md:px-7 py-2.5 border-t border-border bg-muted flex-wrap">
+      <div className="flex items-center justify-center gap-3 md:gap-5 px-4 md:px-7 py-4 mb-2 border-t border-border bg-muted flex-wrap">
         {['🔒 NON-CUSTODIAL', '⛓️ ON-CHAIN', '🌐 CENSORSHIP-RESISTANT', '🔐 ENCRYPTED', '⚡ PERMISSIONLESS'].map(s => (
           <div key={s} className="flex items-center gap-1.5 font-mono text-[9px] text-faint tracking-wider">{s}</div>
         ))}
@@ -161,22 +171,31 @@ export default function Dashboard() {
   );
 }
 
-function Card({ title, action, badge, onAction, children }: {
+function Card({ title, action, badge, onAction, loadingAction, children }: {
   title: string;
   action?: string;
   badge?: string;
   onAction?: () => void;
+  loadingAction?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <div className="bg-card border border-border rounded-[14px] overflow-hidden">
       <div className="flex items-center justify-between px-[18px] py-3.5 border-b border-border bg-muted">
         <span className="font-mono text-[11px] tracking-[2px] text-muted-foreground uppercase">{title}</span>
-        {action && (
+        {loadingAction ? (
+          <span className="font-mono text-[10px] text-primary tracking-wider flex items-center gap-1.5">
+            <svg className="animate-spin w-3 h-3" viewBox="0 0 24 24" fill="none">
+              <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" />
+              <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+            </svg>
+            Loading…
+          </span>
+        ) : action ? (
           <span className="font-mono text-[10px] text-primary cursor-pointer tracking-wider hover:underline" onClick={onAction}>
             {action}
           </span>
-        )}
+        ) : null}
         {badge && <span className="font-mono text-[10px] text-success">{badge}</span>}
       </div>
       <div className="px-[18px] py-4">{children}</div>
