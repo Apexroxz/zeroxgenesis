@@ -4,6 +4,7 @@ import { useWallet } from '@/lib/wallet-context';
 import { useTheme } from '@/hooks/use-theme';
 import { useAuth } from '@/hooks/use-auth';
 import { Sheet, SheetContent, SheetTrigger, SheetTitle } from '@/components/ui/sheet';
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 
 const NAV_ITEMS = [
   { label: 'Dashboard', path: '/' },
@@ -16,7 +17,7 @@ export default function Navbar() {
   const location = useLocation();
   const { wallet, connectWallet, copyAddr } = useWallet();
   const { theme, toggleTheme } = useTheme();
-  const { user, signOut } = useAuth();
+  const { user, profile, signOut } = useAuth();
   const [open, setOpen] = useState(false);
 
   const shortWallet = wallet ? wallet.slice(0, 6) + '...' + wallet.slice(-4) : null;
@@ -94,9 +95,15 @@ export default function Navbar() {
           <>
             <Link
               to="/profile"
-              className="font-mono text-[10px] tracking-wider px-3 py-2 rounded-md bg-muted border border-border text-muted-foreground hover:text-foreground hover:bg-card transition-all no-underline"
+              className="flex items-center gap-2 font-mono text-[10px] tracking-wider px-3 py-1.5 rounded-md bg-muted border border-border text-muted-foreground hover:text-foreground hover:bg-card transition-all no-underline"
             >
-              Profile
+              <Avatar className="w-6 h-6">
+                {profile?.avatar_url && <AvatarImage src={profile.avatar_url} alt="Avatar" />}
+                <AvatarFallback className="text-[9px] bg-primary/20 text-primary">
+                  {(profile?.display_name || user.email || '?')[0].toUpperCase()}
+                </AvatarFallback>
+              </Avatar>
+              <span className="max-w-[100px] truncate">{profile?.display_name || 'Profile'}</span>
             </Link>
             <button
               onClick={signOut}
@@ -184,9 +191,15 @@ export default function Navbar() {
               <Link
                 to="/profile"
                 onClick={() => setOpen(false)}
-                className="w-full font-mono text-[11px] tracking-wider px-4 py-3 rounded-md bg-muted border border-border text-muted-foreground hover:text-foreground transition-all no-underline text-center"
+                className="w-full flex items-center gap-2.5 font-mono text-[11px] tracking-wider px-4 py-3 rounded-md bg-muted border border-border text-muted-foreground hover:text-foreground transition-all no-underline"
               >
-                PROFILE
+                <Avatar className="w-6 h-6">
+                  {profile?.avatar_url && <AvatarImage src={profile.avatar_url} alt="Avatar" />}
+                  <AvatarFallback className="text-[9px] bg-primary/20 text-primary">
+                    {(profile?.display_name || user.email || '?')[0].toUpperCase()}
+                  </AvatarFallback>
+                </Avatar>
+                <span className="truncate">{profile?.display_name || 'PROFILE'}</span>
               </Link>
               <button
                 onClick={() => { signOut(); setOpen(false); }}
