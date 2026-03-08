@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { useWallet } from '@/lib/wallet-context';
 import { TOKENS, BALANCES, fmtPrice, fmtChg } from '@/lib/tokens';
 import { memo, useMemo } from 'react';
+import { PortfolioChart } from '@/components/PortfolioChart';
 
 const MINI_PRICE_SYMS = ['BTC', 'ETH', 'SOL', 'BNB', 'XRP'] as const;
 
