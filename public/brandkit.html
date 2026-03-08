@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>0xGenesis Brand Kit</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --orange: #E8431A;
+    --orange-light: #FF5A2C;
+    --orange-dark: #C23510;
+    --white: #FFFFFF;
+    --off-white: #F5F0EB;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --gray: #888;
+  }
+
+  body {
+    background: #0e0e0e;
+    font-family: 'Barlow Condensed', sans-serif;
+    color: white;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .section-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #444;
+    text-transform: uppercase;
+    margin-bottom: -40px;
+    align-self: flex-start;
+    margin-left: 40px;
+  }
+
+  /* ── HERO LOGO (faithful recreation) ── */
+  .logo-main {
+    width: 500px;
+    height: 500px;
+    background: var(--orange);
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .logo-main::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 30%, rgba(255,255,255,0.08), transparent 70%);
+  }
+
+  .spear {
+    position: relative;
+    width: 120px;
+    height: 200px;
+  }
+
+  .spear svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 4px 20px rgba(0,0,0,0.2));
+  }
+
+  .logo-wordmark {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0px;
+  }
+
+  .logo-0x {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 16px;
+    color: rgba(255,255,255,0.75);
+    letter-spacing: 6px;
+    margin-right: -20px;
+    align-self: flex-start;
+    margin-left: 6px;
+  }
+
+  .logo-genesis {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 56px;
+    color: white;
+    letter-spacing: 8px;
+    line-height: 1;
+  }
+
+  /* ── COLOR PALETTE ── */
+  .palette {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .swatch {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .swatch-color {
+    width: 100px;
+    height: 100px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .swatch-name {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: #666;
+    letter-spacing: 2px;
+  }
+
+  .swatch-hex {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: #aaa;
+  }
+
+  /* ── PROFILE PICTURE VERSION ── */
+  .profile-versions {
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .profile-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .profile-wrap span {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: #555;
+    letter-spacing: 3px;
+  }
+
+  .profile-pic {
+    background: var(--orange);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .profile-pic::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 30%, rgba(255,255,255,0.1), transparent 70%);
+  }
+
+  .p-spear svg { filter: drop-shadow(0 2px 8px rgba(0,0,0,0.2)); }
+
+  .p-0x {
+    font-family: 'Share Tech Mono', monospace;
+    color: rgba(255,255,255,0.7);
+    letter-spacing: 3px;
+    line-height: 1;
+  }
+
+  .p-gen {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 4px;
+    line-height: 1;
+  }
+
+  /* sizes */
+  .size-lg { width: 200px; height: 200px; border-radius: 50%; }
+  .size-lg .p-spear { width: 50px; height: 80px; }
+  .size-lg .p-0x { font-size: 8px; }
+  .size-lg .p-gen { font-size: 22px; }
+
+  .size-md { width: 100px; height: 100px; border-radius: 50%; }
+  .size-md .p-spear { width: 26px; height: 42px; }
+  .size-md .p-0x { font-size: 5px; }
+  .size-md .p-gen { font-size: 12px; }
+
+  .size-sm { width: 60px; height: 60px; border-radius: 50%; }
+  .size-sm .p-spear { width: 16px; height: 26px; }
+  .size-sm .p-0x { display: none; }
+  .size-sm .p-gen { font-size: 8px; letter-spacing: 1px; }
+
+  /* dark version */
+  .dark-version { background: var(--black); border: 2px solid var(--orange); }
+  .dark-version .p-0x { color: var(--orange); }
+
+  /* ── REEL TEMPLATE ── */
+  .reel-template {
+    width: 360px;
+    height: 640px;
+    background: var(--orange);
+    border-radius: 24px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 30px;
+  }
+
+  .reel-template::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 80% 20%, rgba(255,255,255,0.12), transparent 50%),
+      radial-gradient(circle at 20% 80%, rgba(0,0,0,0.2), transparent 50%);
+  }
+
+  .reel-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .reel-icon {
+    width: 36px;
+    height: 36px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    color: white;
+  }
+
+  .reel-handle {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: rgba(255,255,255,0.8);
+    letter-spacing: 2px;
+  }
+
+  .reel-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+    gap: 20px;
+  }
+
+  .reel-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 3px;
+    background: rgba(0,0,0,0.2);
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    width: fit-content;
+  }
+
+  .reel-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 48px;
+    color: white;
+    line-height: 1.05;
+    letter-spacing: 1px;
+  }
+
+  .reel-sub {
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 16px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.5;
+  }
+
+  .reel-footer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+
+  .reel-brand {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 3px;
+  }
+
+  .reel-spear {
+    width: 40px;
+    height: 65px;
+    opacity: 0.3;
+  }
+
+  /* ── DARK REEL TEMPLATE ── */
+  .reel-dark {
+    background: var(--black);
+    border: 1px solid rgba(232,67,26,0.3);
+  }
+
+  .reel-dark .reel-icon { background: var(--orange); }
+  .reel-dark .reel-tag { background: rgba(232,67,26,0.2); color: var(--orange-light); }
+  .reel-dark .reel-title { color: white; }
+  .reel-dark .reel-brand { color: rgba(232,67,26,0.4); }
+  .reel-dark::before {
+    background: radial-gradient(circle at 80% 20%, rgba(232,67,26,0.08), transparent 50%);
+  }
+
+  /* layout for templates side by side */
+  .templates-row {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .template-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .template-wrap span {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: #555;
+    letter-spacing: 3px;
+  }
+
+  /* typography showcase */
+  .type-showcase {
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 20px;
+    padding: 40px;
+    width: 700px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .type-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #1a1a1a;
+  }
+
+  .type-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .type-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: #444;
+    letter-spacing: 3px;
+  }
+
+  .type-sample { line-height: 1.1; }
+</style>
+</head>
+<body>
+
+  <div class="section-label">// 01 — primary logo</div>
+
+  <div class="logo-main">
+    <div class="spear">
+      <svg viewBox="0 0 120 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Main spear blade -->
+        <path d="M60 5 L85 130 L60 115 L35 130 Z" fill="white"/>
+        <!-- Bottom spike -->
+        <path d="M60 115 L60 195" stroke="white" stroke-width="4" stroke-linecap="round"/>
+        <!-- Side fins -->
+        <path d="M60 130 L20 148 L60 138 Z" fill="rgba(232,67,26,0.8)"/>
+        <path d="M60 130 L100 148 L60 138 Z" fill="rgba(232,67,26,0.8)"/>
+        <!-- Center line detail -->
+        <path d="M60 10 L60 120" stroke="rgba(232,67,26,0.6)" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="logo-wordmark">
+      <div class="logo-0x">0x</div>
+      <div class="logo-genesis">GENESIS</div>
+    </div>
+  </div>
+
+  <div class="section-label">// 02 — color palette</div>
+
+  <div class="palette">
+    <div class="swatch">
+      <div class="swatch-color" style="background:#E8431A"></div>
+      <div class="swatch-name">PRIMARY</div>
+      <div class="swatch-hex">#E8431A</div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#FF5A2C"></div>
+      <div class="swatch-name">LIGHT</div>
+      <div class="swatch-hex">#FF5A2C</div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#C23510"></div>
+      <div class="swatch-name">DARK</div>
+      <div class="swatch-hex">#C23510</div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#FFFFFF; border: 1px solid #333"></div>
+      <div class="swatch-name">WHITE</div>
+      <div class="swatch-hex">#FFFFFF</div>
+    </div>
+    <div class="swatch">
+      <div class="swatch-color" style="background:#0A0A0A"></div>
+      <div class="swatch-name">BLACK</div>
+      <div class="swatch-hex">#0A0A0A</div>
+    </div>
+  </div>
+
+  <div class="section-label">// 03 — profile picture sizes</div>
+
+  <div class="profile-versions">
+    <div class="profile-wrap">
+      <div class="profile-pic size-lg">
+        <div class="p-spear">
+          <svg viewBox="0 0 120 200" fill="none"><path d="M60 5 L85 130 L60 115 L35 130 Z" fill="white"/><path d="M60 115 L60 195" stroke="white" stroke-width="4" stroke-linecap="round"/><path d="M60 130 L20 148 L60 138 Z" fill="rgba(232,67,26,0.8)"/><path d="M60 130 L100 148 L60 138 Z" fill="rgba(232,67,26,0.8)"/><path d="M60 10 L60 120" stroke="rgba(232,67,26,0.6)" stroke-width="2"/></svg>
+        </div>
+        <div class="p-0x">0x</div>
+        <div class="p-gen">GENESIS</div>
+      </div>
+      <span>PROFILE PIC</span>
+    </div>
+
+    <div class="profile-wrap">
+      <div class="profile-pic size-md">
+        <div class="p-spear">
+          <svg viewBox="0 0 120 200" fill="none"><path d="M60 5 L85 130 L60 115 L35 130 Z" fill="white"/><path d="M60 115 L60 195" stroke="white" stroke-width="4" stroke-linecap="round"/><path d="M60 130 L20 148 L60 138 Z" fill="rgba(232,67,26,0.8)"/><path d="M60 130 L100 148 L60 138 Z" fill="rgba(232,67,26,0.8)"/></svg>
+        </div>
+        <div class="p-0x">0x</div>
+        <div class="p-gen">GENESIS</div>
+      </div>
+      <span>COMMENT</span>
+    </div>
+
+    <div class="profile-wrap">
+      <div class="profile-pic size-sm">
+        <div class="p-spear">
+          <svg viewBox="0 0 120 200" fill="none"><path d="M60 5 L85 130 L60 115 L35 130 Z" fill="white"/><path d="M60 115 L60 195" stroke="white" stroke-width="4" stroke-linecap="round"/></svg>
+        </div>
+        <div class="p-gen">0xG</div>
+      </div>
+      <span>FAVICON</span>
+    </div>
+
+    <div class="profile-wrap">
+      <div class="profile-pic size-lg dark-version">
+        <div class="p-spear">
+          <svg viewBox="0 0 120 200" fill="none"><path d="M60 5 L85 130 L60 115 L35 130 Z" fill="#E8431A"/><path d="M60 115 L60 195" stroke="#E8431A" stroke-width="4" stroke-linecap="round"/><path d="M60 130 L20 148 L60 138 Z" fill="rgba(232,67,26,0.5)"/><path d="M60 130 L100 148 L60 138 Z" fill="rgba(232,67,26,0.5)"/></svg>
+        </div>
+        <div class="p-0x" style="color:#E8431A">0x</div>
+        <div class="p-gen">GENESIS</div>
+      </div>
+      <span>DARK VERSION</span>
+    </div>
+  </div>
+
+  <div class="section-label">// 04 — reel templates</div>
+
+  <div class="templates-row">
+    <div class="template-wrap">
+      <div class="reel-template">
+        <div class="reel-header">
+          <div class="reel-icon">0x</div>
+          <div class="reel-handle">@the0xgenesis</div>
+        </div>
+        <div class="reel-body">
+          <div class="reel-tag">BLOCKCHAIN BASICS</div>
+          <div class="reel-title">Why No One Can Hack Bitcoin</div>
+          <div class="reel-sub">The answer is simpler than you think — and it changes how you see money forever.</div>
+        </div>
+        <div class="reel-footer">
+          <div class="reel-brand">0xGENESIS</div>
+          <div class="reel-spear">
+            <svg viewBox="0 0 120 200" fill="none"><path d="M60 5 L85 130 L60 115 L35 130 Z" fill="white"/><path d="M60 115 L60 195" stroke="white" stroke-width="4" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+      </div>
+      <span>ORANGE TEMPLATE</span>
+    </div>
+
+    <div class="template-wrap">
+      <div class="reel-template reel-dark">
+        <div class="reel-header">
+          <div class="reel-icon">0x</div>
+          <div class="reel-handle" style="color:rgba(255,255,255,0.6)">@the0xgenesis</div>
+        </div>
+        <div class="reel-body">
+          <div class="reel-tag">FINANCE × MINDSET</div>
+          <div class="reel-title">Why Your Brain Is Wired To Stay Broke</div>
+          <div class="reel-sub">Psychology explains why smart people make terrible money decisions.</div>
+        </div>
+        <div class="reel-footer">
+          <div class="reel-brand">0xGENESIS</div>
+          <div class="reel-spear" style="opacity:0.2">
+            <svg viewBox="0 0 120 200" fill="none"><path d="M60 5 L85 130 L60 115 L35 130 Z" fill="#E8431A"/><path d="M60 115 L60 195" stroke="#E8431A" stroke-width="4" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+      </div>
+      <span>DARK TEMPLATE</span>
+    </div>
+  </div>
+
+  <div class="section-label">// 05 — typography</div>
+
+  <div class="type-showcase">
+    <div class="type-row">
+      <div class="type-label">DISPLAY / HEADLINES</div>
+      <div class="type-sample" style="font-family:'Barlow Condensed';font-weight:900;font-size:52px;color:white;letter-spacing:2px;">Barlow Condensed</div>
+      <div style="font-family:'Share Tech Mono';font-size:11px;color:#444;margin-top:4px;">For titles, reel text, big statements</div>
+    </div>
+    <div class="type-row">
+      <div class="type-label">MONO / ACCENTS</div>
+      <div class="type-sample" style="font-family:'Share Tech Mono';font-size:28px;color:#E8431A;letter-spacing:4px;">Share Tech Mono</div>
+      <div style="font-family:'Share Tech Mono';font-size:11px;color:#444;margin-top:4px;">For handle, tags, labels, code-feel text</div>
+    </div>
+    <div class="type-row">
+      <div class="type-label">BODY / CAPTIONS</div>
+      <div class="type-sample" style="font-family:'Rajdhani';font-size:22px;color:#aaa;">Rajdhani — clean, modern, readable</div>
+      <div style="font-family:'Share Tech Mono';font-size:11px;color:#444;margin-top:4px;">For subtitles, descriptions, captions</div>
+    </div>
+  </div>
+
+</body>
+</html>
