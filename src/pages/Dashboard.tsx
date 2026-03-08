@@ -4,7 +4,7 @@ import { TOKENS, BALANCES, fmtPrice, fmtChg } from '@/lib/tokens';
 import { memo, useMemo } from 'react';
 import { useAuth } from '@/hooks/use-auth';
 import { PortfolioChart } from '@/components/PortfolioChart';
-import { ArrowUpRight, ArrowDownLeft, ArrowLeftRight, TrendingUp, ChevronRight, Eye } from 'lucide-react';
+import { ArrowUpRight, ArrowDownLeft, ArrowLeftRight, TrendingUp, ChevronRight, Eye, Wallet, Clock } from 'lucide-react';
 
 const MINI_PRICE_SYMS = ['BTC', 'ETH', 'SOL', 'BNB', 'XRP'] as const;
 const TOKEN_MAP = new Map(TOKENS.map(t => [t.sym, t]));

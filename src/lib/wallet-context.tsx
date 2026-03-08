@@ -41,11 +41,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   const [pricesLoading, setPricesLoading] = useState(false);
   const [notification, setNotification] = useState<string | null>(null);
   const notifTimer = useRef<ReturnType<typeof setTimeout>>();
-  const [txHistory, setTxHistory] = useState<TxRecord[]>([
-    { dir: 'out', addr: '0x7a3f...9d2c', amt: '-0.25 ETH', time: '2 min ago', hash: '0x4f2a...8e1b' },
-    { dir: 'in', addr: '0x3bc1...7f44', amt: '+500 USDC', time: '1 hr ago', hash: '0x9c1d...3a72' },
-    { dir: 'out', addr: '0x9fa2...1e55', amt: '-120 USDC', time: '3 hrs ago', hash: '0x2b7e...6c90' },
-  ]);
+  const [txHistory, setTxHistory] = useState<TxRecord[]>([]);
 
   // Deduplicate token IDs once
   const tokenIds = useMemo(() => TOKENS.map(t => t.id).join(','), []);
