@@ -45,13 +45,14 @@ export const FALLBACK_PRICES: Record<string, PriceInfo> = {
 };
 
 export function fmtPrice(n?: number): string {
-  if (!n) return '$—';
+  if (n == null || isNaN(n) || n === 0) return '$—';
   if (n >= 1000) return '$' + n.toLocaleString(undefined, { maximumFractionDigits: 2 });
   if (n >= 1) return '$' + n.toFixed(2);
   return '$' + n.toFixed(4);
 }
 
-export function fmtChg(c: number): string {
+export function fmtChg(c?: number): string {
+  if (c == null || isNaN(c)) return '—';
   const s = c >= 0 ? '+' : '';
   return s + c.toFixed(2) + '%';
 }
