@@ -1,5 +1,5 @@
+import { memo } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { Home, ArrowUpRight, ArrowLeftRight, BarChart3, User } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth';
 
@@ -11,7 +11,7 @@ const TABS = [
   { icon: User, label: 'Profile', path: '/profile' },
 ];
 
-export default function BottomTabs() {
+export default memo(function BottomTabs() {
   const location = useLocation();
   const { user } = useAuth();
 
@@ -32,11 +32,7 @@ export default function BottomTabs() {
               className="relative flex flex-col items-center justify-center gap-0.5 flex-1 h-full no-underline"
             >
               {isActive && (
-                <motion.div
-                  layoutId="bottomtab"
-                  className="absolute -top-px left-1/2 -translate-x-1/2 w-8 h-[3px] rounded-full bg-primary"
-                  transition={{ type: 'spring', stiffness: 500, damping: 35 }}
-                />
+                <div className="absolute -top-px left-1/2 -translate-x-1/2 w-8 h-[3px] rounded-full bg-primary transition-all" />
               )}
               <Icon
                 size={20}
@@ -52,4 +48,4 @@ export default function BottomTabs() {
       </div>
     </nav>
   );
-}
+});

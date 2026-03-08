@@ -1,5 +1,5 @@
-import React, { createContext, useContext, useState, useCallback, useEffect, useRef } from 'react';
-import { TOKENS, FALLBACK_PRICES, type PriceInfo, type Token } from './tokens';
+import React, { createContext, useContext, useState, useCallback, useEffect, useRef, useMemo } from 'react';
+import { TOKENS, FALLBACK_PRICES, type PriceInfo } from './tokens';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/use-auth';
 
@@ -33,6 +33,8 @@ export function useWallet() {
   return ctx;
 }
 
+const POLL_INTERVAL = 60_000; // 60s instead of 30s to reduce API calls
+
 export function WalletProvider({ children }: { children: React.ReactNode }) {
   const { user } = useAuth();
   const [wallet, setWallet] = useState<string | null>(null);
@@ -47,6 +49,9 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     { dir: 'out', addr: '0x9fa2...1e55', amt: '-120 USDC', time: '3 hrs ago', hash: '0x2b7e...6c90' },
   ]);
 
+  // Deduplicate token IDs once
+  const tokenIds = useMemo(() => TOKENS.map(t => t.id).join(','), []);
+
   const showNotif = useCallback((msg: string) => {
     setNotification(msg);
     if (notifTimer.current) clearTimeout(notifTimer.current);
@@ -54,37 +59,34 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const loadPrices = useCallback(async () => {
-    const ids = TOKENS.map(t => t.id).join(',');
     setPricesLoading(true);
     try {
       const { data, error } = await supabase.functions.invoke('coingecko-prices', {
-        body: { ids },
+        body: { ids: tokenIds },
       });
       if (error || !data) throw new Error('Edge function error');
 
-      // Check if CoinGecko returned actual data (not empty object from rate limit)
       const hasData = TOKENS.some(t => data[t.id]?.usd != null);
       if (!hasData) throw new Error('Empty response');
 
       const newPrices: Record<string, PriceInfo> = { ...FALLBACK_PRICES };
-      TOKENS.forEach(t => {
-        if (data[t.id] && data[t.id].usd != null) {
+      for (const t of TOKENS) {
+        if (data[t.id]?.usd != null) {
           newPrices[t.sym] = { usd: data[t.id].usd, chg: data[t.id].usd_24h_change || 0 };
         }
-      });
+      }
       setPrices(newPrices);
       setPricesCached(false);
     } catch {
-      // Keep last known prices, just mark as cached
       setPricesCached(true);
     } finally {
       setPricesLoading(false);
     }
-  }, []);
+  }, [tokenIds]);
 
   useEffect(() => {
     loadPrices();
-    const interval = setInterval(loadPrices, 30000);
+    const interval = setInterval(loadPrices, POLL_INTERVAL);
     return () => clearInterval(interval);
   }, [loadPrices]);
 
@@ -105,12 +107,15 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     setTxHistory(prev => [tx, ...prev]);
   }, []);
 
+  // Stabilize context value to prevent unnecessary re-renders of consumers
+  const value = useMemo<WalletContextType>(() => ({
+    wallet, prices, pricesCached, pricesLoading, txHistory,
+    connectWallet, copyAddr, addTx, showNotif, notification,
+    refreshPrices: loadPrices,
+  }), [wallet, prices, pricesCached, pricesLoading, txHistory, connectWallet, copyAddr, addTx, showNotif, notification, loadPrices]);
+
   return (
-    <WalletContext.Provider value={{
-      wallet, prices, pricesCached, pricesLoading, txHistory,
-      connectWallet, copyAddr, addTx, showNotif, notification,
-      refreshPrices: loadPrices,
-    }}>
+    <WalletContext.Provider value={value}>
       {children}
     </WalletContext.Provider>
   );
