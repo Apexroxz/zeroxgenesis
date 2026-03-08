@@ -31,6 +31,7 @@ const App = () => (
             <Route path="/market" element={<MarketPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
+          <Footer />
         </WalletProvider>
       </BrowserRouter>
     </TooltipProvider>
