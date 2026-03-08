@@ -8,7 +8,7 @@ const ALLOWED_IDS = new Set([
   'binancecoin', 'solana', 'bitcoin', 'chainlink', 'uniswap',
 ]);
 
-import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
 
 Deno.serve(async (req) => {
   if (req.method === 'OPTIONS') {
