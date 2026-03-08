@@ -14,6 +14,7 @@ const NAV_ITEMS = [
 export default function Navbar() {
   const location = useLocation();
   const { wallet, connectWallet, copyAddr } = useWallet();
+  const { theme, toggleTheme } = useTheme();
   const [open, setOpen] = useState(false);
 
   const shortWallet = wallet ? wallet.slice(0, 6) + '...' + wallet.slice(-4) : null;
