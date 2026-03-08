@@ -3,7 +3,13 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
-import Index from "./pages/Index";
+import { WalletProvider } from "@/lib/wallet-context";
+import Navbar from "@/components/Navbar";
+import Notification from "@/components/Notification";
+import Dashboard from "@/pages/Dashboard";
+import SendPage from "@/pages/SendPage";
+import SwapPage from "@/pages/SwapPage";
+import MarketPage from "@/pages/MarketPage";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -14,11 +20,17 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Index />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+        <WalletProvider>
+          <Navbar />
+          <Notification />
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/send" element={<SendPage />} />
+            <Route path="/swap" element={<SwapPage />} />
+            <Route path="/market" element={<MarketPage />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </WalletProvider>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>
