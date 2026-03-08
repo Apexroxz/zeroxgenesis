@@ -8,7 +8,7 @@ import { WalletProvider } from "@/lib/wallet-context";
 import Navbar from "@/components/Navbar";
 import Notification from "@/components/Notification";
 import Footer from "@/components/Footer";
-import ProtectedRoute from "@/components/ProtectedRoute";
+
 
 const Dashboard = lazy(() => import("@/pages/Dashboard"));
 const SendPage = lazy(() => import("@/pages/SendPage"));
