@@ -91,12 +91,20 @@ export default function Navbar() {
           {shortWallet || 'Connect Wallet'}
         </button>
         {user && (
-          <button
-            onClick={signOut}
-            className="font-mono text-[10px] tracking-wider px-3 py-2 rounded-md bg-muted border border-border text-muted-foreground hover:text-foreground hover:bg-card transition-all cursor-pointer"
-          >
-            Sign Out
-          </button>
+          <>
+            <Link
+              to="/profile"
+              className="font-mono text-[10px] tracking-wider px-3 py-2 rounded-md bg-muted border border-border text-muted-foreground hover:text-foreground hover:bg-card transition-all no-underline"
+            >
+              Profile
+            </Link>
+            <button
+              onClick={signOut}
+              className="font-mono text-[10px] tracking-wider px-3 py-2 rounded-md bg-muted border border-border text-muted-foreground hover:text-foreground hover:bg-card transition-all cursor-pointer"
+            >
+              Sign Out
+            </button>
+          </>
         )}
       </div>
 
