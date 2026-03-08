@@ -1,5 +1,5 @@
 import { useState, useMemo, memo, useCallback } from 'react';
-import { Search, Star, ArrowUpDown } from 'lucide-react';
+import { Search, Star, ArrowUpDown, LayoutGrid, List } from 'lucide-react';
 import { useWallet } from '@/lib/wallet-context';
 import { TOKENS, fmtPrice, fmtChg } from '@/lib/tokens';
 import { useWatchlist } from '@/hooks/use-watchlist';
