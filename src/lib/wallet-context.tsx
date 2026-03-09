@@ -85,11 +85,25 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     return () => clearInterval(interval);
   }, [loadPrices]);
 
-  const connectWallet = useCallback(() => {
+  const connectWallet = useCallback(async () => {
     if (wallet) return;
+    const eth = (window as any).ethereum;
+    if (eth) {
+      try {
+        const accounts: string[] = await eth.request({ method: 'eth_requestAccounts' });
+        if (accounts.length > 0) {
+          setWallet(accounts[0]);
+          showNotif('✓ Wallet connected: ' + accounts[0].slice(0, 6) + '...' + accounts[0].slice(-4));
+          return;
+        }
+      } catch {
+        // user rejected or error – fall through to demo
+      }
+    }
+    // Demo fallback
     const addr = '0x' + Array.from({ length: 40 }, () => '0123456789abcdef'[Math.floor(Math.random() * 16)]).join('');
     setWallet(addr);
-    showNotif('✓ Wallet connected: ' + addr.slice(0, 6) + '...' + addr.slice(-4));
+    showNotif('✓ Demo wallet: ' + addr.slice(0, 6) + '...' + addr.slice(-4));
   }, [wallet, showNotif]);
 
   const copyAddr = useCallback(() => {
