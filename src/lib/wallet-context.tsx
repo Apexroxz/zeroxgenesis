@@ -66,7 +66,8 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
       const newPrices: Record<string, PriceInfo> = { ...FALLBACK_PRICES };
       for (const t of TOKENS) {
         if (data[t.id]?.usd != null) {
-          newPrices[t.sym] = { usd: data[t.id].usd, chg: data[t.id].usd_24h_change || 0 };
+          const rawChg = data[t.id].usd_24h_change;
+          newPrices[t.sym] = { usd: data[t.id].usd, chg: (rawChg != null && !isNaN(rawChg)) ? rawChg : 0 };
         }
       }
       setPrices(newPrices);
